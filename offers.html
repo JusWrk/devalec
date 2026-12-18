@@ -133,7 +133,7 @@ for(const x of tvModels){
  art.innerHTML='<svg viewBox="0 0 245 140" aria-label="Mount style diagram"><rect width="245" height="140" rx="12" fill="#eff6f4"/><path d="M37 21V120" stroke="#92aaa5" stroke-width="5"/><rect x="40" y="43" width="10" height="54" rx="3" fill="#183638"/><path d="'+(arm?'M49 68 L94 90 L143 66':'M49 68 H68')+'" fill="none" stroke="#007e70" stroke-width="12" stroke-linejoin="round"/><g transform="translate('+(arm?143:68)+' 68) rotate('+(tilt?-15:0)+')"><rect x="0" y="-48" width="9" height="98" rx="3" fill="#142f33"/><path d="M10 -47L20 -43V47L10 50Z" fill="#6daea2"/></g><text x="222" y="122" font-size="16" font-weight="700" text-anchor="end" fill="#00685b">'+range+'</text></svg>'
  }
  photos.then(map=>{if(!Object.hasOwn(map,x.model)||!/^[-_A-Za-z0-9]+\.webp$/.test(map[x.model]))return
- const pic=new Image();pic.loading='lazy';pic.alt=x.model+' TV bracket';pic.onload=()=>{art.replaceChildren(pic);art.append(node('small',(x.max+'″ max')+' · '+x.type,'chip'))};pic.src='https://juswrk-catalogue.4siteonline.workers.dev/images/'+map[x.model]})
+ const pic=new Image();pic.alt=x.model+' TV bracket';pic.onload=()=>{art.replaceChildren(pic);art.append(node('small',(x.max+'″ max')+' · '+x.type,'chip'))};pic.src='https://juswrk-catalogue.4siteonline.workers.dev/images/'+map[x.model]})
  const strip=node('div','','strip');strip.append(node('b',gb(x.price)),node('small',x.stock?x.stock+' recorded':'Stock to check','tag'))
  const specs=node('details','')
  specs.append(node('summary',x.load?'Max load '+x.load+' kg · VESA':'Check load · VESA'),node('span',x.vesa?'VESA (mm) '+x.vesa:'Confirm VESA pattern before fitting'))
