@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevAlec · Fans & TV fitting</title>
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevAlec · Fans, TV mounts & electric heating</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#103537;font:15px/1.5 system-ui}header,main{width:min(1240px,93%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:18px 0}header b{font-size:24px;letter-spacing:-1px}a{color:inherit}small{font-size:12px;font-weight:620;letter-spacing:.4px}button,input,select,textarea{font:inherit;border-radius:10px;border:1px solid #bfd4d1;padding:10px 13px;min-width:0;max-width:100%;background:white;color:inherit}button{cursor:pointer;font-weight:650}button:hover{border-color:#008372}button:focus-visible{outline:3px solid #edae3a}.main{background:#00685b;color:white;border:0}.ads{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ad{position:relative;isolation:isolate;border-radius:21px;overflow:hidden;min-height:clamp(300px,30vw,410px);display:flex;flex-direction:column;align-items:start;justify-content:end;padding:clamp(18px,2.4vw,36px);background:#113b40;color:white;text-align:left;border:0}.ad img,.ad:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.ad img{object-position:50% 15%;transition:transform .35s}.ad:hover img{transform:scale(1.03)}.ad:after{content:'';z-index:-1;background:linear-gradient(0deg,#032629fa,#052d30bd 30%,transparent 74%)}.ad strong{font-size:clamp(28px,3.4vw,48px);letter-spacing:-1.5px;line-height:1.06;margin:8px 0}.ad em{font-style:normal;color:#aaf7d7}.ad span{font-size:14px;font-weight:450}.ad u{margin-top:14px;background:#adf6d9;color:#083b36;padding:9px 15px;border-radius:30px;text-decoration:none}.ad[aria-pressed=true]{outline:3px solid #008772;outline-offset:3px}
 section{margin:30px 0 60px;scroll-margin-top:14px}h1,h2,h3,p{margin:0 0 10px}h1{letter-spacing:-1px;font-size:29px}p{color:#466263}.panel,article{background:white;padding:18px;border:1px solid #d9e5e2;border-radius:17px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px}.filters input{flex:1 1 180px}.chips label,.chip{display:inline-flex;gap:5px;align-items:center;background:#edf6f3;padding:6px 9px;font-size:13px;border-radius:9px;margin:3px 5px 3px 0;color:#07594f}.chips label{cursor:pointer}.chips label:has(:checked){background:#b8f3dd}input{accent-color:#007760}#grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr))}article{display:flex;flex-direction:column}article h3{font-size:16px;line-height:1.32;margin:9px 0}.photo{border:0;background:white;position:relative;width:100%;padding:0}.photo img{width:100%;height:195px;object-fit:contain}.photo span{position:absolute;bottom:4px;right:0;background:#eff5f4;border-radius:8px;font-size:12px;padding:4px 8px}.price{display:flex;gap:7px;margin-top:auto;padding-top:13px}.price button{flex:1;line-height:1.35;font-size:12px;padding:9px}.price b{display:block;font-size:16px}#result{margin:14px 0}#more{display:block;margin:20px auto}dialog{max-height:91vh;border:0;border-radius:18px;padding:20px;width:min(890px,94%);color:inherit;overflow:auto}dialog::backdrop{background:#06292ec9}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.split>*{min-width:0}#big{width:100%;height:310px;object-fit:contain}#thumbs img{width:44px;height:44px;object-fit:contain}#thumbs button{padding:3px;margin:3px}#thumbs button[aria-pressed=true]{border:2px solid teal}#tv label{display:grid;margin-bottom:12px;font-size:14px;font-weight:600;gap:5px}#tv img{max-width:100%;border-radius:14px}#request{width:100%;height:170px}#items>div{padding:12px 0;border-bottom:1px solid #dbe7e5}.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:white;z-index:2;padding-bottom:10px}body:has(dialog[open]){overflow:hidden}[hidden]{display:none!important}@media(max-width:720px){.ads,.split{grid-template-columns:1fr}.ad{min-height:245px}.ad strong{font-size:31px}.filters select{flex:1 1 125px}header small{display:none}#big{height:220px}}@media(prefers-reduced-motion:reduce){.ad img{transition:none}}
@@ -31,6 +31,7 @@ section{margin:30px 0 60px;scroll-margin-top:14px}h1,h2,h3,p{margin:0 0 10px}h1{
 <main><div id="depart" role="group" aria-label="Browse services"></div><div class="ads" id="departRail" aria-label="Service carousel">
 <button id="fanAd" class="ad"><img src="https://juswrk-catalogue.4siteonline.workers.dev/images/jw261218-1.webp" alt=""><small>01 / CEILING FANS &amp; LIGHTS</small><strong>Only Fans <em>&amp; fitting</em></strong><span>Choose the finish, features and size for your room.</span><u>Explore ceiling fans →</u></button>
 <button id="tvAd" class="ad"><img src="https://juswrk-catalogue.4siteonline.workers.dev/images/jw261218-2.webp" alt=""><small>02 / HOME ENTERTAINMENT</small><strong>TV mounts <em>&amp; fitting</em></strong><span>From a simple wall bracket to a media wall.</span><u>Plan my TV fitting →</u></button>
+<button id="heatAd" class="ad"><svg viewBox="0 0 360 170" aria-hidden="true"><defs><linearGradient id="tube" x2="0" y2="1"><stop stop-color="#ccc3b4"/><stop offset=".32" stop-color="#fff"/><stop offset="1" stop-color="#968372"/></linearGradient></defs><g stroke="#ffd199" stroke-width="5" fill="none" stroke-linecap="round"><path id="warm" d="M106 64q15 -14 0 -27t0 -26"/><use href="#warm" x="74"/><use href="#warm" x="148"/></g><path d="M60 110v36h35M300 110v36h-35" stroke="#d2c7bb" stroke-width="13" fill="none"/><rect x="16" y="83" width="328" height="47" rx="15" fill="url(#tube)"/><path d="M40 83v47M315 83v47" stroke="#635e53" stroke-width="4"/></svg><small>03 / ELECTRIC HEATING</small><strong>Heating <em>&amp; fitting</em></strong><span>From frost protection to room heating.</span><u>Explore heating →</u></button>
 
 
 </div>
@@ -57,7 +58,11 @@ section{margin:30px 0 60px;scroll-margin-top:14px}h1,h2,h3,p{margin:0 0 10px}h1{
 <label>Wall construction<select id="wall"><option>Not sure</option><option>Brick or block</option><option>Stud / plasterboard</option><option>Dot and dab</option><option>Existing media wall</option></select></label>
 <label>Cables and finish<select id="finish"><option>Mount only</option><option>Surface trunking</option><option>Concealed cables</option><option>Discuss a media wall</option></select></label>
 <button class="main">Add fitting enquiry →</button></form></div><div><img src="https://juswrk-catalogue.4siteonline.workers.dev/images/jw261218-2.webp" alt="Illustration of an adjustable TV wall bracket"><small>Illustration · Fitting quote on request</small></div></div></section>
-<footer><a href="./">← DevAlec</a> · Enquiries only · No orders are placed</footer></main>
+<section id="heating" hidden><style>#heatGrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr))}#heatGrid article{display:flex;flex-direction:column;gap:10px;border:1px solid #c3ded9;padding:18px;border-radius:18px;background:white;overflow-wrap:anywhere}#heatGrid h3{margin:0;line-height:1.3}#heatGrid strong{font-size:23px;color:#00685f;margin-top:auto}#heatFilter{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr))}#heatGrid small{color:#40635f}</style>
+<div class="row"><h1>Electric heating</h1><button id="heatClear">Clear filters</button></div>
+<p>Supply prices include VAT. Installation is quoted separately. Stock recorded 19 December 2026, subject to confirmation.</p>
+<div id="heatFilter"><label>Heater type<select id="heatGroup"><option value="">All types</option></select></label><label>Search by model or power<input type="search" placeholder="e.g. 2kW or Dimplex" id="heatQ"></label><label>Availability<select id="heatStock"><option>Current range</option><option>In stock</option><option>All including discontinued</option></select></label><label>Sort by<select id="heatSort"><option>In stock first</option><option>Lowest price</option><option>Highest price</option></select></label></div>
+<p id="heatCount" role="status">Loading heating range…</p><div id="heatGrid"></div></section><footer><a href="./">← DevAlec</a> · Enquiries only · No orders are placed</footer></main>
 <dialog id="view"><div class="bar"><small id="ref"></small><button id="close">Close ×</button></div><div class="split"><div><img id="big" alt=""><div id="thumbs"></div></div><div id="info"></div></div></dialog>
 <dialog id="bag"><div class="bar"><h2>My enquiry</h2><button id="back">Close ×</button></div><div id="items"></div><p id="sum"></p><textarea id="request" readonly aria-label="Enquiry text"></textarea><button id="copy" class="main">Copy enquiry</button><p id="copied" role="status"></p></dialog>
 <script type="module">
@@ -178,13 +183,13 @@ for(const style of [...new Set(tvModels.map(x=>x.type))].sort())$('styleMount').
 $('mountFilters').oninput=()=>measure(+$('diagonal').value)
 $('clearMount').onclick=()=>{pattern='';for(let id of ['findMount','styleMount','mass'])$(id).value='';$('priceOrder').selectedIndex=0;measure(+$('diagonal').value)}
 measure(55)
-const cats=['fans','tv'],ads=[...$('departRail').children]
+const cats=['fans','tv','heating'],ads=[...$('departRail').children]
 function choose(i,scroll){
  cats.forEach((key,j)=>{$(key).hidden=i!==j;ads[j].setAttribute('aria-pressed',i===j);$('depart').children[j].setAttribute('aria-pressed',i===j)})
  $('departRail').scrollLeft=ads[i].offsetLeft-ads[0].offsetLeft
  if(scroll){history.replaceState(null,'','#'+cats[i]);$(cats[i]).scrollIntoView({block:'start'})}
 }
-ads.forEach((a,i)=>{a.onclick=()=>choose(i,true);$('depart').append(btn(['Fans','TV mounts','CCTV systems','Heating'][i],()=>choose(i,false)))})
+ads.forEach((a,i)=>{a.onclick=()=>choose(i,true);$('depart').append(btn(['Fans','TV mounts','Heating'][i],()=>choose(i,false)))})
 for(let d of [-1,1]){
  const b=btn(d<0?'←':'→',()=>{let r=$('departRail'),max=r.scrollWidth-r.clientWidth;r.scrollTo({left:d>0&&r.scrollLeft>=max-2?0:d<0&&r.scrollLeft<2?max:r.scrollLeft+d*(ads[0].offsetWidth+18),behavior:'smooth'})})
  b.setAttribute('aria-label',d<0?'Previous categories':'Next categories');$('depart').append(b)
@@ -247,4 +252,29 @@ async function start(){
  fanRail();$('fans').oninput=()=>{limit=24;render()};render()
 }
 start().catch(()=>$('result').textContent='Could not load the catalogue. Please reload.')
+
+async function loadHeating(){
+ const list=await (await fetch('./heating-261219.json?v=2')).json()
+ for(const t of [...new Set(list.map(x=>x.group))].sort())$('heatGroup').add(new Option(t,t))
+ function renderHeat(){
+ const q=$('heatQ').value.trim().toLowerCase().replaceAll(' ',''),g=$('heatGroup').value,i=$('heatStock').selectedIndex,o=$('heatSort').selectedIndex
+ const a=list.filter(x=>(!g||x.group===g)&&(i===2||x.status!=='Discontinued'&&(!i||x.stock>0))&&[x.name,x.model,x.brand,x.group,x.plug].join(' ').toLowerCase().replaceAll(' ','').includes(q))
+ a.sort((x,y)=>o?(x.price-y.price)*(o===1?1:-1):Number(!!y.stock)-Number(!!x.stock))
+ $('heatCount').textContent=a.length+' of '+list.length+' listings · '+a.filter(x=>x.stock>0).length+' in stock'
+ $('heatGrid').replaceChildren()
+ for(const x of a){
+ const c=node('article'),label=x.brand+' '+x.model+' · '+x.name
+ c.append(node('small',x.group.toUpperCase()),node('h3',x.name),node('small',x.brand+' · '+x.model+(x.plug?' · '+x.plug:'')),node('b',x.stock?x.stock+(x.status==='Remaining stock'?' remaining':' in stock'):x.status,'tag'))
+ if(x.status!=='Discontinued'){
+ c.append(node('strong',gb(x.price)),btn('Supply only',()=>add(label+' · Supply only',x.price)))
+ if(x.group!=='Accessories')c.append(btn('Request fitting quote',()=>add(label+' · Supply price only, fitting to quote',x.price),'main'))
+ }
+ $('heatGrid').append(c)
+ }
+ }
+ $('heatFilter').oninput=renderHeat
+ $('heatClear').onclick=()=>{for(let s of $('heatFilter').querySelectorAll('select'))s.selectedIndex=0;$('heatQ').value='';renderHeat()}
+ renderHeat()
+}
+loadHeating().catch(()=>$('heatCount').textContent='Heating unavailable. Please reload.')
 </script></html>
