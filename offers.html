@@ -121,7 +121,34 @@ b.classList.toggle('up');mode.querySelector('a:not([aria-current])').click()})
 const el=id=>document.getElementById(id),money=p=>'£'+(p/100).toFixed(2),form=el('acceptJob'),key='devalec.quote.v1'
 const rows=()=>JSON.parse(sessionStorage.getItem(key)||'[]')
 let token,ref,seq=0
-function count(){el('basket').textContent='My estimate ('+rows().length+')'}
+let generation=0
+const cash=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100)
+function paintProject(lines,q,message){
+ const panel=el('liveLines'),button=el('basket'),price=document.createElement('strong')
+ const review=q?.rows.filter(r=>!r.pence).length||0
+ const priced=q?.rows.filter(r=>r.pence).reduce((s,r)=>s+r.pence,0)||0
+ const value=message||(review?(priced?cash(priced)+' + review':'Review'):cash(q.total))
+ price.textContent=value
+ button.replaceChildren('My estimate ('+lines.length+')',price)
+ if(!panel)return
+ panel.replaceChildren()
+ for(const row of q?.rows||[]){
+ const div=document.createElement('div'),label=document.createElement('span'),cost=document.createElement('b')
+ label.textContent=row.name;cost.textContent=row.pence?cash(row.pence):'Review'
+ div.append(label,cost);panel.append(div)
+ }
+ if(!lines.length)panel.textContent='Add an item to start your project.'
+ el('liveSum').textContent=review?(priced?'Priced items '+cash(priced)+' · ':'')+review+' awaiting pricing':value
+ el('liveOpen').disabled=!lines.length
+}
+async function count(){
+ const n=++generation,lines=rows()
+ if(!lines.length)return paintProject(lines,{rows:[],total:0})
+ paintProject(lines,null,'Checking…')
+ try{const q=await post('quote',{lines});if(n===generation)paintProject(lines,q)}
+ catch{if(n===generation)paintProject(lines,null,'Retry in estimate')}
+}
+if(el('liveOpen'))el('liveOpen').onclick=openQuote
 const post=async(path,data)=>{const r=await fetch('https://devalec-quotes.4siteonline.workers.dev/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();return r.json()}
 function save(lines){sessionStorage.setItem(key,JSON.stringify(lines));count()}
 window.addLine=line=>{el('view')?.close();save([...rows(),line]);openQuote()}
@@ -133,7 +160,7 @@ async function openQuote(){
  if(!lines.length)return
  try{
  const q=await post('quote',{lines})
- if(seq!==n)return
+ if(seq!==n)return;generation++;paintProject(lines,q)
  q.rows.forEach(({name,pence},i)=>{
  const item=document.createElement('div');item.className='qrow'
  item.textContent=name+' · '+(pence?money(pence):'Price required')
@@ -143,7 +170,7 @@ async function openQuote(){
  if(lines[i].id&&lines[i].fit&&!pence)action('Supply only',()=>{lines[i]={id:lines[i].id}})
  box.append(item)
  })
- sum.textContent=q.token?q.ref+' · '+q.kind+' · Total '+money(q.total):'Items marked “Price required” need review. Remove them to test acceptance of the priced items.'
+ sum.textContent=q.token?q.ref+' · '+q.kind+' · Total '+money(q.total):(q.rows.some(r=>r.pence)?'Priced items '+cash(q.rows.reduce((s,r)=>s+(r.pence||0),0))+' · ':'')+'Items marked “Price required” need review. Remove them to test acceptance of the priced items.'
  ref=q.ref;token=q.token;form.hidden=!token
  }catch{if(n===seq)sum.textContent='Unable to verify prices. Please reopen the estimate.'}
 }

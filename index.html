@@ -50,6 +50,17 @@ html{scroll-padding-top:80px}
 .rail i.mainSwitch{flex:2}.rail .mainSwitch:after{left:7%;width:86%;background:linear-gradient(#af1618,#ea3832 55%,#960b12 60%,#c81920)}
 .rail i span{position:absolute;top:105%;width:100%;text-align:center;font:700 clamp(7px,3cqw,12px) Arial}
 .enclosure{padding-bottom:26px}
+</style><style>
+#projectLive{margin-top:15px;border-top:1px solid #afd1c9;padding-top:15px}
+#liveLines{max-height:155px;overflow:auto;font-size:14px}
+#liveLines div{padding:7px 0;display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid #00685f1a}
+#liveLines span{overflow-wrap:anywhere}
+#liveLines b{white-space:nowrap}
+#liveSum{display:block;color:#00685f;font-size:22px;line-height:1.25;margin:10px 0}
+#liveOpen{width:100%;background:#00685f;color:white}
+header #basket{max-width:100%;white-space:normal;line-height:1.25;font-variant-numeric:tabular-nums}
+header #basket strong{display:block}
+@media(max-width:600px){header #basket{font-size:11px!important;padding:6px!important}}
 </style></head>
 <body><style>
 header .mode{position:relative;display:grid;grid-template-columns:58px 1fr 1fr 58px;grid-template-rows:39px 33px;gap:0 5px;align-items:center;width:372px;max-width:100%;padding:8px 11px;border:1px solid #20534e;border-radius:19px;background:linear-gradient(145deg,#116962,#063f40 55%,#052e34);box-shadow:inset 0 2px 1px #ffffff45,inset 0 -3px 1px #001b22aa,0 3px 6px #00363030}
@@ -95,7 +106,7 @@ b.classList.toggle('up');mode.querySelector('a:not([aria-current])').click()})
 <button id="addDomestic">Add to estimate</button></form></section>
 <aside><div><small>YOUR PROJECT &nbsp; / &nbsp; SOCKETS</small>
 <svg viewBox="0 0 330 215" role="img" aria-label="White UK double socket"><defs><linearGradient id="g" x2=".2" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#dde8e5"/></linearGradient><g id="socket"><rect width="23" height="35" x="21" y="-53" rx="4" fill="#adbfbc"/><rect width="20" height="31" x="22" y="-52" rx="3" fill="white"/><path d="M26 -48h12" stroke="#dc7258" stroke-width="3"/><path d="M0 0v19M-40 42h20m40 0h20" stroke="#263c40" stroke-width="9"/></g></defs><rect x="10" y="30" width="310" height="172" rx="16" fill="#071e24"/><rect x="10" y="22" width="310" height="172" rx="16" fill="#b6c9c6"/><rect x="10" y="17" width="310" height="172" rx="16" fill="url(#g)"/><use href="#socket" x="98" y="103"/><use href="#socket" x="232" y="103"/><circle cx="31" cy="103" r="5" fill="#a9b8b6"/><circle cx="299" cy="103" r="5" fill="#a9b8b6"/></svg></div>
-<div aria-live="polite"><small>ESTIMATED TOTAL</small><br><output id="total">—</output><p id="status">Loading configuration…</p><small>Test only · No bookings or payments</small></div></aside></main>
+<div aria-live="polite"><small>CURRENT ITEM</small><br><output id="total">—</output><p id="status">Loading configuration…</p><small>Test only · No bookings or payments</small></div><div id="projectLive" aria-live="polite"><small>PROJECT ESTIMATE</small><div id="liveLines"></div><strong id="liveSum"></strong><button type="button" id="liveOpen">Review estimate</button></div></aside></main>
 <footer><span id="contact"></span><span>Powered by <b>JusWrk</b></span></footer>
 <script type="module" src="./board-builder.js?v=11"></script><style>
 #bag{width:min(600px,94vw);max-height:90dvh;padding:22px;border:none;border-radius:20px;color:#103537;background:white;overflow:auto}
@@ -119,10 +130,37 @@ b.classList.toggle('up');mode.querySelector('a:not([aria-current])').click()})
 const el=id=>document.getElementById(id),money=p=>'£'+(p/100).toFixed(2),form=el('acceptJob'),key='devalec.quote.v1'
 const rows=()=>JSON.parse(sessionStorage.getItem(key)||'[]')
 let token,ref,seq=0
-function count(){el('basket').textContent='My estimate ('+rows().length+')'}
+let generation=0
+const cash=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100)
+function paintProject(lines,q,message){
+ const panel=el('liveLines'),button=el('basket'),price=document.createElement('strong')
+ const review=q?.rows.filter(r=>!r.pence).length||0
+ const priced=q?.rows.filter(r=>r.pence).reduce((s,r)=>s+r.pence,0)||0
+ const value=message||(review?(priced?cash(priced)+' + review':'Review'):cash(q.total))
+ price.textContent=value
+ button.replaceChildren('My estimate ('+lines.length+')',price)
+ if(!panel)return
+ panel.replaceChildren()
+ for(const row of q?.rows||[]){
+ const div=document.createElement('div'),label=document.createElement('span'),cost=document.createElement('b')
+ label.textContent=row.name;cost.textContent=row.pence?cash(row.pence):'Review'
+ div.append(label,cost);panel.append(div)
+ }
+ if(!lines.length)panel.textContent='Add an item to start your project.'
+ el('liveSum').textContent=review?(priced?'Priced items '+cash(priced)+' · ':'')+review+' awaiting pricing':value
+ el('liveOpen').disabled=!lines.length
+}
+async function count(){
+ const n=++generation,lines=rows()
+ if(!lines.length)return paintProject(lines,{rows:[],total:0})
+ paintProject(lines,null,'Checking…')
+ try{const q=await post('quote',{lines});if(n===generation)paintProject(lines,q)}
+ catch{if(n===generation)paintProject(lines,null,'Retry in estimate')}
+}
+if(el('liveOpen'))el('liveOpen').onclick=openQuote
 const post=async(path,data)=>{const r=await fetch('https://devalec-quotes.4siteonline.workers.dev/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();return r.json()}
 function save(lines){sessionStorage.setItem(key,JSON.stringify(lines));count()}
-window.addLine=line=>{el('view')?.close();save([...rows(),line]);openQuote()}
+window.addLine=line=>{el('view')?.close();save([...rows(),line])}
 async function openQuote(){
  const n=++seq,lines=rows(),box=el('items'),sum=el('sum')
  if(!el('bag').open)el('bag').showModal()
@@ -131,7 +169,7 @@ async function openQuote(){
  if(!lines.length)return
  try{
  const q=await post('quote',{lines})
- if(seq!==n)return
+ if(seq!==n)return;generation++;paintProject(lines,q)
  q.rows.forEach(({name,pence},i)=>{
  const item=document.createElement('div');item.className='qrow'
  item.textContent=name+' · '+(pence?money(pence):'Price required')
@@ -141,7 +179,7 @@ async function openQuote(){
  if(lines[i].id&&lines[i].fit&&!pence)action('Supply only',()=>{lines[i]={id:lines[i].id}})
  box.append(item)
  })
- sum.textContent=q.token?q.ref+' · '+q.kind+' · Total '+money(q.total):'Items marked “Price required” need review. Remove them to test acceptance of the priced items.'
+ sum.textContent=q.token?q.ref+' · '+q.kind+' · Total '+money(q.total):(q.rows.some(r=>r.pence)?'Priced items '+cash(q.rows.reduce((s,r)=>s+(r.pence||0),0))+' · ':'')+'Items marked “Price required” need review. Remove them to test acceptance of the priced items.'
  ref=q.ref;token=q.token;form.hidden=!token
  }catch{if(n===seq)sum.textContent='Unable to verify prices. Please reopen the estimate.'}
 }
