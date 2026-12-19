@@ -143,7 +143,7 @@ async function openQuote(){
  if(lines[i].id&&lines[i].fit&&!pence)action('Supply only',()=>{lines[i]={id:lines[i].id}})
  box.append(item)
  })
- sum.textContent=q.token?q.ref+' · '+q.kind+' · Total '+money(q.total):'Some work needs pricing. Remove it or choose supply only before accepting.'
+ sum.textContent=q.token?q.ref+' · '+q.kind+' · Total '+money(q.total):'Items marked “Price required” need review. Remove them to test acceptance of the priced items.'
  ref=q.ref;token=q.token;form.hidden=!token
  }catch{if(n===seq)sum.textContent='Unable to verify prices. Please reopen the estimate.'}
 }
