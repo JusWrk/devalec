@@ -22,7 +22,7 @@ header .mode a[aria-current],header .mode #shop[aria-current]{color:white;backgr
 header:has(.mode){position:sticky;top:0;z-index:8;background:#f5f9f8;padding:12px 0;box-shadow:0 0 0 5vw #f5f9f8;clip-path:inset(0 -5vw);margin-bottom:10px}
 html{scroll-padding-top:80px}
 @media(max-width:740px){header .mode{order:3;width:100%;margin:0}header .mode a,header .mode #shop{flex:1}html{scroll-padding-top:135px}header:has(.mode){gap:8px}}
-</style><style>@media(min-width:741px){header:has(.mode){display:grid;grid-template-columns:1fr auto 1fr}}</style><style>header #basket{justify-self:end}</style></head>
+</style><style>@media(min-width:741px){header:has(.mode){display:grid;grid-template-columns:1fr auto 1fr}}</style><style>header #basket{justify-self:end}</style><style>.routebar,.leg>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.leg{background:#f3f9f7;border:1px solid #d6e8e3;border-radius:14px;padding:12px;margin:9px 0}.leg select{flex:1;min-width:0;padding:8px;margin:0;font-size:15px}.leg button{width:34px;background:white;color:#005e55;border:1px solid #b8d6cd;margin:0;padding:5px}.leg input{width:100%;cursor:pointer;accent-color:#00766a;padding:0;margin:12px 0 6px}.leg b{font-size:14px;color:#00685f}.leg span{font-size:14px}#plus{color:#00685f;background:white;border:1px dashed #00766a;padding:9px}#split{letter-spacing:0}#help{font-size:13px;margin:8px 0 14px}aside{align-self:start;position:sticky;top:122px}main{align-items:start}@media(max-width:875px){aside{position:static}header #basket{font-size:13px;padding:8px}}</style></head>
 <body><style>
 header .mode{position:relative;display:grid;grid-template-columns:58px 1fr 1fr 58px;grid-template-rows:39px 33px;gap:0 5px;align-items:center;width:372px;max-width:100%;padding:8px 11px;border:1px solid #20534e;border-radius:19px;background:linear-gradient(145deg,#116962,#063f40 55%,#052e34);box-shadow:inset 0 2px 1px #ffffff45,inset 0 -3px 1px #001b22aa,0 3px 6px #00363030}
 header .mode a,header .mode #shop{grid-row:2;display:grid;min-width:0;min-height:32px;font:650 14px system-ui;padding:4px;color:#d1e9e7;background:transparent;box-shadow:none}
@@ -43,7 +43,7 @@ header .mode .plate:last-of-type{grid-column:4}
 html{scroll-padding-top:120px}
 @media(max-width:875px){header:has(.mode){display:flex;flex-wrap:wrap;gap:8px}header .mode{order:3;margin:0 auto;width:min(100%,390px);grid-template-columns:clamp(44px,14vw,56px) 1fr 1fr clamp(44px,14vw,56px);padding:6px 8px;grid-template-rows:33px 32px;gap:0 3px}header .mode a,header .mode #shop{font-size:13px}.mode .landing{height:33px}html{scroll-padding-top:160px}}
 @media(max-width:365px){header .mode a,header .mode #shop{font-size:12px}header #basket{font-size:12px;padding:9px}}
-</style><style>header .mode{background:white;border:1px solid #d4dcdd;box-shadow:0 3px 10px #11293212}header .mode a,header .mode #shop{color:#414d51}header .mode a:hover,header .mode #shop:hover{background:#edf0f1;color:#202d32}header .mode a[aria-current],header .mode #shop[aria-current]{background:#00766a;color:white;box-shadow:none}.mode .landing path[stroke]{stroke:#808c90}.mode .landing path[fill="#88b9ad"]{fill:#9ba5a8}.mode .landing .lit{fill:#ee9a12}.plate i:before,.plate:hover i:before{background:#687579;box-shadow:none}header .mode .plate{box-shadow:0 2px 0 #adb5b6,0 3px 5px #001e2338,inset 0 -2px 2px #c2d0ce;border-color:#d4dada}</style><header><div class="row"><img id="logo" hidden alt=""><strong id="brand">DevAlec Electrical</strong></div><div class="mode" role="navigation" aria-label="Choose how to browse"><a href="./" aria-current="page">Services</a><a id="shop" href="./offers.html?v=8" >Webstore</a><svg class="landing" viewBox="0 0 210 40" aria-hidden="true"><defs><linearGradient id="pool" x2="0" y2="1"><stop stop-color="#ffdc85" stop-opacity=".65"/><stop offset="1" stop-color="#ffdf95" stop-opacity="0"/></linearGradient></defs><path d="M9 37H83v-3h9v-3h9v-3h9v-3h9v-1h82" fill="none" stroke="#92d8c5" stroke-width="1.6" stroke-linejoin="round"/><path d="M82 27l36-12" stroke="#92d8c5" stroke-width="1.5"/><g transform="translate(48 9)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#ffd595"/><circle cy="13" r="2.8" class="lit" fill="#7aa99e"/><path d="M-4 12l-10 14h28L4 12" fill="url(#pool)"/></g><g transform="translate(173 -2)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#88b9ad"/><circle cy="13" r="2.8" class="" fill="#7aa99e"/></g></svg><button type="button" class="plate" aria-label="Downstairs switch – go to Webstore" title="Downstairs · switch to Webstore"><i></i></button><button type="button" class="plate" aria-label="Upstairs switch – go to Webstore" title="Upstairs · switch to Webstore"><i></i></button></div><button id="basket">My quote (0)</button></header><script>(()=>{const mode=document.querySelector('.mode'),buttons=mode.querySelectorAll('button'),web=false
+</style><style>header .mode{background:white;border:1px solid #d4dcdd;box-shadow:0 3px 10px #11293212}header .mode a,header .mode #shop{color:#414d51}header .mode a:hover,header .mode #shop:hover{background:#edf0f1;color:#202d32}header .mode a[aria-current],header .mode #shop[aria-current]{background:#00766a;color:white;box-shadow:none}.mode .landing path[stroke]{stroke:#808c90}.mode .landing path[fill="#88b9ad"]{fill:#9ba5a8}.mode .landing .lit{fill:#ee9a12}.plate i:before,.plate:hover i:before{background:#687579;box-shadow:none}header .mode .plate{box-shadow:0 2px 0 #adb5b6,0 3px 5px #001e2338,inset 0 -2px 2px #c2d0ce;border-color:#d4dada}</style><header><div class="row"><img id="logo" hidden alt=""><strong id="brand">DevAlec Electrical</strong></div><div class="mode" role="navigation" aria-label="Choose how to browse"><a href="./" aria-current="page">Services</a><a id="shop" href="./offers.html?v=9" >Webstore</a><svg class="landing" viewBox="0 0 210 40" aria-hidden="true"><defs><linearGradient id="pool" x2="0" y2="1"><stop stop-color="#ffdc85" stop-opacity=".65"/><stop offset="1" stop-color="#ffdf95" stop-opacity="0"/></linearGradient></defs><path d="M9 37H83v-3h9v-3h9v-3h9v-3h9v-1h82" fill="none" stroke="#92d8c5" stroke-width="1.6" stroke-linejoin="round"/><path d="M82 27l36-12" stroke="#92d8c5" stroke-width="1.5"/><g transform="translate(48 9)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#ffd595"/><circle cy="13" r="2.8" class="lit" fill="#7aa99e"/><path d="M-4 12l-10 14h28L4 12" fill="url(#pool)"/></g><g transform="translate(173 -2)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#88b9ad"/><circle cy="13" r="2.8" class="" fill="#7aa99e"/></g></svg><button type="button" class="plate" aria-label="Downstairs switch – go to Webstore" title="Downstairs · switch to Webstore"><i></i></button><button type="button" class="plate" aria-label="Upstairs switch – go to Webstore" title="Upstairs · switch to Webstore"><i></i></button></div><button id="basket">My estimate (0)</button></header><script>(()=>{const mode=document.querySelector('.mode'),buttons=mode.querySelectorAll('button'),web=false
 function paint(){let left=false;try{left=sessionStorage.getItem('dev.left')==='1'}catch{}
 buttons[0].classList.toggle('up',left);buttons[1].classList.toggle('up',left!==web)}
 paint();window.addEventListener('pageshow',paint)
@@ -54,13 +54,13 @@ b.classList.toggle('up');mode.querySelector('a:not([aria-current])').click()})
 <form id="job"><label>Work required<select id="work"><option value="new">New socket outlet locations</option><option value="replace">Replace existing sockets</option></select></label>
 <label>Number of double sockets<input id="qty" type="number" min="1" max="20" value="1" required></label>
 <div id="run"><label>Total cable distance (metres)<input id="distance" type="number" min="0.5" max="100" step="0.5" required value="5"></label>
-<label>Cable route<select id="route"><option value="surface">Surface clipped</option><option value="trunking">Trunking</option><option value="chase">Chased into wall</option></select></label></div>
-<button id="submit" disabled>Calculate estimate →</button><button type="button" id="addJob" hidden>Add to quotation</button></form></section>
+<div class="routebar"><strong>Cable routes</strong><small id="split"></small></div><div id="runs"></div><button type="button" id="plus">+ Add route</button><p id="help" aria-live="polite"></p></div>
+<button id="submit" disabled>Calculate estimate →</button><button type="button" id="addJob" hidden>Add to estimate</button></form></section>
 <aside><div><small>YOUR PROJECT &nbsp; / &nbsp; SOCKETS</small>
 <svg viewBox="0 0 330 215" role="img" aria-label="White UK double socket"><defs><linearGradient id="g" x2=".2" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#dde8e5"/></linearGradient><g id="socket"><rect width="23" height="35" x="21" y="-53" rx="4" fill="#adbfbc"/><rect width="20" height="31" x="22" y="-52" rx="3" fill="white"/><path d="M26 -48h12" stroke="#dc7258" stroke-width="3"/><path d="M0 0v19M-40 42h20m40 0h20" stroke="#263c40" stroke-width="9"/></g></defs><rect x="10" y="30" width="310" height="172" rx="16" fill="#071e24"/><rect x="10" y="22" width="310" height="172" rx="16" fill="#b6c9c6"/><rect x="10" y="17" width="310" height="172" rx="16" fill="url(#g)"/><use href="#socket" x="98" y="103"/><use href="#socket" x="232" y="103"/><circle cx="31" cy="103" r="5" fill="#a9b8b6"/><circle cx="299" cy="103" r="5" fill="#a9b8b6"/></svg></div>
 <div aria-live="polite"><small>ESTIMATED TOTAL</small><br><output id="total">—</output><p id="status">Loading configuration…</p><small>Test only · No bookings or payments</small></div></aside></main>
 <footer><span id="contact"></span><span>Powered by <b>JusWrk</b></span></footer>
-<script type="module" src="./deva-connect.js?v=8"></script><style>
+<script type="module" src="./deva-connect.js?v=9"></script><style>
 #bag{width:min(600px,94vw);max-height:90dvh;padding:22px;border:none;border-radius:20px;color:#103537;background:white;overflow:auto}
 #bag::backdrop{background:#002d3299}
 #bag button,#basket{width:auto;margin:0;font-size:14px;padding:9px 13px;cursor:pointer;border-radius:12px;background:#00685f;color:white;border:0;font-weight:650}
@@ -73,16 +73,16 @@ b.classList.toggle('up');mode.querySelector('a:not([aria-current])').click()})
 #sum{font-weight:700;color:#00685f;margin:14px 0}#bag p{margin:12px 0}
 @media(max-width:740px){header #basket{padding:8px;font-size:13px}}
 </style>
-<dialog id="bag" aria-labelledby="qt"><div class="qhead"><h2 id="qt">My quotation</h2><button id="back">Close</button></div>
+<dialog id="bag" aria-labelledby="qt"><div class="qhead"><h2 id="qt">My estimate</h2><button id="back">Close</button></div>
 <div id="items"></div><div id="sum" role="status"></div>
-<form id="acceptJob" hidden><p>Demo only. Test acceptance saves an internal parts list. No order, payment, booking or email will be sent.</p><label><input id="agree" type="checkbox" required> I accept the listed items and total in this test quotation.</label>
-<p><button id="acceptBtn">Accept test quotation</button></p></form></dialog>
+<form id="acceptJob" hidden><p>Demo only. Test acceptance saves an internal parts list. No order, payment, booking or email will be sent.</p><label><input id="agree" type="checkbox" required> I accept the listed items and total in this test estimate.</label>
+<p><button id="acceptBtn">Accept test estimate</button></p></form></dialog>
 <script>
 (()=>{
 const el=id=>document.getElementById(id),money=p=>'£'+(p/100).toFixed(2),form=el('acceptJob'),key='devalec.quote.v1'
 const rows=()=>JSON.parse(sessionStorage.getItem(key)||'[]')
 let token,ref,seq=0
-function count(){el('basket').textContent='My quote ('+rows().length+')'}
+function count(){el('basket').textContent='My estimate ('+rows().length+')'}
 const post=async(path,data)=>{const r=await fetch('https://devalec-quotes.4siteonline.workers.dev/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();return r.json()}
 function save(lines){sessionStorage.setItem(key,JSON.stringify(lines));count()}
 window.addLine=line=>{el('view')?.close();save([...rows(),line]);openQuote()}
@@ -90,7 +90,7 @@ async function openQuote(){
  const n=++seq,lines=rows(),box=el('items'),sum=el('sum')
  if(!el('bag').open)el('bag').showModal()
  form.hidden=true;token=null;el('agree').checked=false;box.replaceChildren()
- sum.textContent=lines.length?'Checking prices…':'Your quotation is empty.'
+ sum.textContent=lines.length?'Checking prices…':'Your estimate is empty.'
  if(!lines.length)return
  try{
  const q=await post('quote',{lines})
@@ -106,7 +106,7 @@ async function openQuote(){
  })
  sum.textContent=q.token?q.ref+' · '+q.kind+' · Total '+money(q.total):'Some work needs pricing. Remove it or choose supply only before accepting.'
  ref=q.ref;token=q.token;form.hidden=!token
- }catch{if(n===seq)sum.textContent='Unable to verify prices. Please reopen the quotation.'}
+ }catch{if(n===seq)sum.textContent='Unable to verify prices. Please reopen the estimate.'}
 }
 el('basket').onclick=openQuote;el('back').onclick=()=>el('bag').close()
 window.addEventListener('pageshow',count);count()
@@ -116,8 +116,8 @@ form.onsubmit=async e=>{
  try{
  const q=await post('accept',{lines:rows(),ref,token,accept:true})
  token=null;save([]);form.reset();form.hidden=true;el('items').replaceChildren()
- el('sum').textContent='Test quotation accepted · '+q.ref+' · '+money(q.total)+'. No order placed or email sent.'
- }catch{el('sum').textContent='Acceptance not confirmed. Reopen the quote to review.';form.hidden=true}
+ el('sum').textContent='Test estimate accepted · '+q.ref+' · '+money(q.total)+'. No order placed or email sent.'
+ }catch{el('sum').textContent='Acceptance not confirmed. Reopen the estimate to review.';form.hidden=true}
  finally{el('acceptBtn').disabled=false}
 }
 })()

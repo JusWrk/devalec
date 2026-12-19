@@ -56,7 +56,7 @@ header .mode .plate:last-of-type{grid-column:4}
 html{scroll-padding-top:120px}
 @media(max-width:875px){header:has(.mode){display:flex;flex-wrap:wrap;gap:8px}header .mode{order:3;margin:0 auto;width:min(100%,390px);grid-template-columns:clamp(44px,14vw,56px) 1fr 1fr clamp(44px,14vw,56px);padding:6px 8px;grid-template-rows:33px 32px;gap:0 3px}header .mode a,header .mode #shop{font-size:13px}.mode .landing{height:33px}html{scroll-padding-top:160px}}
 @media(max-width:365px){header .mode a,header .mode #shop{font-size:12px}header #basket{font-size:12px;padding:9px}}
-</style><style>header .mode{background:white;border:1px solid #d4dcdd;box-shadow:0 3px 10px #11293212}header .mode a,header .mode #shop{color:#414d51}header .mode a:hover,header .mode #shop:hover{background:#edf0f1;color:#202d32}header .mode a[aria-current],header .mode #shop[aria-current]{background:#00766a;color:white;box-shadow:none}.mode .landing path[stroke]{stroke:#808c90}.mode .landing path[fill="#88b9ad"]{fill:#9ba5a8}.mode .landing .lit{fill:#ee9a12}.plate i:before,.plate:hover i:before{background:#687579;box-shadow:none}header .mode .plate{box-shadow:0 2px 0 #adb5b6,0 3px 5px #001e2338,inset 0 -2px 2px #c2d0ce;border-color:#d4dada}</style><header><b>DevAlec Electrical</b><div class="mode" role="navigation" aria-label="Choose how to browse"><a href="./" >Services</a><a id="shop" href="./offers.html?v=8" aria-current="page">Webstore</a><svg class="landing" viewBox="0 0 210 40" aria-hidden="true"><defs><linearGradient id="pool" x2="0" y2="1"><stop stop-color="#ffdc85" stop-opacity=".65"/><stop offset="1" stop-color="#ffdf95" stop-opacity="0"/></linearGradient></defs><path d="M9 37H83v-3h9v-3h9v-3h9v-3h9v-1h82" fill="none" stroke="#92d8c5" stroke-width="1.6" stroke-linejoin="round"/><path d="M82 27l36-12" stroke="#92d8c5" stroke-width="1.5"/><g transform="translate(48 9)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#88b9ad"/><circle cy="13" r="2.8" class="" fill="#7aa99e"/></g><g transform="translate(173 -2)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#ffd595"/><circle cy="13" r="2.8" class="lit" fill="#7aa99e"/><path d="M-4 12l-10 14h28L4 12" fill="url(#pool)"/></g></svg><button type="button" class="plate" aria-label="Downstairs switch – go to Services" title="Downstairs · switch to Services"><i></i></button><button type="button" class="plate" aria-label="Upstairs switch – go to Services" title="Upstairs · switch to Services"><i></i></button></div><button class="main" id="basket">My quote (0)</button></header><script>(()=>{const mode=document.querySelector('.mode'),buttons=mode.querySelectorAll('button'),web=true
+</style><style>header .mode{background:white;border:1px solid #d4dcdd;box-shadow:0 3px 10px #11293212}header .mode a,header .mode #shop{color:#414d51}header .mode a:hover,header .mode #shop:hover{background:#edf0f1;color:#202d32}header .mode a[aria-current],header .mode #shop[aria-current]{background:#00766a;color:white;box-shadow:none}.mode .landing path[stroke]{stroke:#808c90}.mode .landing path[fill="#88b9ad"]{fill:#9ba5a8}.mode .landing .lit{fill:#ee9a12}.plate i:before,.plate:hover i:before{background:#687579;box-shadow:none}header .mode .plate{box-shadow:0 2px 0 #adb5b6,0 3px 5px #001e2338,inset 0 -2px 2px #c2d0ce;border-color:#d4dada}</style><header><b>DevAlec Electrical</b><div class="mode" role="navigation" aria-label="Choose how to browse"><a href="./" >Services</a><a id="shop" href="./offers.html?v=9" aria-current="page">Webstore</a><svg class="landing" viewBox="0 0 210 40" aria-hidden="true"><defs><linearGradient id="pool" x2="0" y2="1"><stop stop-color="#ffdc85" stop-opacity=".65"/><stop offset="1" stop-color="#ffdf95" stop-opacity="0"/></linearGradient></defs><path d="M9 37H83v-3h9v-3h9v-3h9v-3h9v-1h82" fill="none" stroke="#92d8c5" stroke-width="1.6" stroke-linejoin="round"/><path d="M82 27l36-12" stroke="#92d8c5" stroke-width="1.5"/><g transform="translate(48 9)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#88b9ad"/><circle cy="13" r="2.8" class="" fill="#7aa99e"/></g><g transform="translate(173 -2)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#ffd595"/><circle cy="13" r="2.8" class="lit" fill="#7aa99e"/><path d="M-4 12l-10 14h28L4 12" fill="url(#pool)"/></g></svg><button type="button" class="plate" aria-label="Downstairs switch – go to Services" title="Downstairs · switch to Services"><i></i></button><button type="button" class="plate" aria-label="Upstairs switch – go to Services" title="Upstairs · switch to Services"><i></i></button></div><button class="main" id="basket">My estimate (0)</button></header><script>(()=>{const mode=document.querySelector('.mode'),buttons=mode.querySelectorAll('button'),web=true
 function paint(){let left=false;try{left=sessionStorage.getItem('dev.left')==='1'}catch{}
 buttons[0].classList.toggle('up',left);buttons[1].classList.toggle('up',left!==web)}
 paint();window.addEventListener('pageshow',paint)
@@ -85,19 +85,19 @@ b.classList.toggle('up');mode.querySelector('a:not([aria-current])').click()})
 <div><label for="diagonal">Measure corner to corner <output id="inches" for="diagonal"></output></label><input id="diagonal" type="range" min="10" max="150" value="55"><small class="ends"><span>10″</span><span>150″</span></small><small id="physical"></small><div id="presets"></div></div></div>
 <style>#mountFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:12px;margin:16px 0;align-items:end}#mountFilters>*{min-width:0}#tvStrip details{font-size:14px;line-height:1.55;overflow-wrap:anywhere;color:#07685d}#tvStrip summary{cursor:pointer;font-weight:bold}#tvStrip article{overflow-wrap:anywhere}</style>
 <style>#holeBox{background:#eff8f7;border-radius:16px;padding:16px;margin-top:16px;color:#163d3a}#holes{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}#holes button{background:white;color:#006e65;border:1px solid #86bbb6;font-weight:800;padding:9px 12px;border-radius:20px}#holes button[aria-pressed=true]{background:#006e65;color:white}.fit{padding:8px;border-radius:9px;font-size:14px;font-weight:700;background:#e8f2ff;color:#154d82}.fit.direct{background:#dcf8ec;color:#006448}.fit.extra{background:#fff1cc;color:#804400}</style>
-<div id="holeBox"><strong>What’s the spacing between the mounting holes?</strong><br><small>Measure centre to centre on the back of your TV. Width × height in mm (VESA).</small><div id="holes" role="group" aria-label="VESA pattern"></div><div id="fitCount" aria-live="polite"></div><small>Check TV weight, fixings and manufacturer approval before ordering. Adaptor estimates apply to fitting quotes only.</small></div>
+<div id="holeBox"><strong>What’s the spacing between the mounting holes?</strong><br><small>Measure centre to centre on the back of your TV. Width × height in mm (VESA).</small><div id="holes" role="group" aria-label="VESA pattern"></div><div id="fitCount" aria-live="polite"></div><small>Check TV weight, fixings and manufacturer approval before ordering. Adaptor estimates apply to fitting estimates only.</small></div>
 <div id="mountFilters"><label>Model or feature<input id="findMount" type="search" placeholder="e.g. TTAP or slim"></label><label>Mount type<select id="styleMount"><option value="">All styles</option></select></label><label>TV weight (kg)<input id="mass" type="number" min="0" step="any" placeholder="Optional"></label><label>Sort by<select id="priceOrder"><option>Featured</option><option>Lowest price</option><option>Highest price</option></select></label><button id="clearMount">Clear filters</button></div><div id="tvStrip"></div><p>219 wall mounts · Stock and prices recorded 18 Dec 2026. Confirm stock, VESA, weight and wall suitability before ordering. Product photos available for all 219 models. Check the minimum size when only a maximum is listed.</p><br><div class="split panel"><div><h1>Plan your TV fitting</h1><p>Tell us about your screen and wall. We’ll confirm the bracket, fixing method and price after checking compatibility.</p>
 <form id="mount"><div id="mountChoice">No bracket selected · ask for advice</div><label>TV size in inches<input type="number" min="10" max="150" required id="size" placeholder="e.g. 65"></label>
 <label>TV model or VESA pattern, if known<input maxlength="90" id="model" placeholder="e.g. 400 × 400 mm"></label>
 <label>Mount preference<select id="type"><option>Fixed / low profile</option><option>Tilting</option><option>Full motion</option><option>Already have a bracket</option><option>Advise me</option></select></label>
 <label>Wall construction<select id="wall"><option>Not sure</option><option>Brick or block</option><option>Stud / plasterboard</option><option>Dot and dab</option><option>Existing media wall</option></select></label>
 <label>Cables and finish<select id="finish"><option>Mount only</option><option>Surface trunking</option><option>Concealed cables</option><option>Discuss a media wall</option></select></label>
-<button class="main">Add fitting to quote →</button></form></div><div><img src="https://juswrk-catalogue.4siteonline.workers.dev/images/jw261218-2.webp" alt="Illustration of an adjustable TV wall bracket"><small>Illustration · Fitting quote on request</small></div></div></section>
+<button class="main">Add fitting to estimate →</button></form></div><div><img src="https://juswrk-catalogue.4siteonline.workers.dev/images/jw261218-2.webp" alt="Illustration of an adjustable TV wall bracket"><small>Illustration · Fitting estimate on request</small></div></div></section>
 <section id="heating" hidden><style>#heatGrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr))}#heatGrid article{display:flex;flex-direction:column;gap:10px;border:1px solid #c3ded9;padding:18px;border-radius:18px;background:white;overflow-wrap:anywhere}#heatGrid h3{margin:0;line-height:1.3}#heatGrid strong{font-size:23px;color:#00685f;margin-top:auto}#heatFilter{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr))}#heatGrid small{color:#40635f}</style>
 <div class="row"><h1>Electric heating</h1><button id="heatClear">Clear filters</button></div>
-<p>Supply prices include VAT. Installation is quoted separately. Stock recorded 19 December 2026, subject to confirmation.</p>
+<p>Supply prices include VAT. Installation is estimated separately. Stock recorded 19 December 2026, subject to confirmation.</p>
 <div id="heatFilter"><label>Heater type<select id="heatGroup"><option value="">All types</option></select></label><label>Search by model or power<input type="search" placeholder="e.g. 2kW or Dimplex" id="heatQ"></label><label>Availability<select id="heatStock"><option>Current range</option><option>In stock</option><option>All including discontinued</option></select></label><label>Sort by<select id="heatSort"><option>In stock first</option><option>Lowest price</option><option>Highest price</option></select></label></div>
-<p id="heatCount" role="status">Loading heating range…</p><div id="heatGrid"></div></section><footer><a href="./">← DevAlec</a> · Test quotations · No orders are placed</footer></main>
+<p id="heatCount" role="status">Loading heating range…</p><div id="heatGrid"></div></section><footer><a href="./">← DevAlec</a> · Test estimates · No orders are placed</footer></main>
 <dialog id="view"><div class="bar"><small id="ref"></small><button id="close">Close ×</button></div><div class="split"><div><img id="big" alt=""><div id="thumbs"></div></div><div id="info"></div></div></dialog>
 <style>
 #bag{width:min(600px,94vw);max-height:90dvh;padding:22px;border:none;border-radius:20px;color:#103537;background:white;overflow:auto}
@@ -112,16 +112,16 @@ b.classList.toggle('up');mode.querySelector('a:not([aria-current])').click()})
 #sum{font-weight:700;color:#00685f;margin:14px 0}#bag p{margin:12px 0}
 @media(max-width:740px){header #basket{padding:8px;font-size:13px}}
 </style>
-<dialog id="bag" aria-labelledby="qt"><div class="qhead"><h2 id="qt">My quotation</h2><button id="back">Close</button></div>
+<dialog id="bag" aria-labelledby="qt"><div class="qhead"><h2 id="qt">My estimate</h2><button id="back">Close</button></div>
 <div id="items"></div><div id="sum" role="status"></div>
-<form id="acceptJob" hidden><p>Demo only. Test acceptance saves an internal parts list. No order, payment, booking or email will be sent.</p><label><input id="agree" type="checkbox" required> I accept the listed items and total in this test quotation.</label>
-<p><button id="acceptBtn">Accept test quotation</button></p></form></dialog>
+<form id="acceptJob" hidden><p>Demo only. Test acceptance saves an internal parts list. No order, payment, booking or email will be sent.</p><label><input id="agree" type="checkbox" required> I accept the listed items and total in this test estimate.</label>
+<p><button id="acceptBtn">Accept test estimate</button></p></form></dialog>
 <script>
 (()=>{
 const el=id=>document.getElementById(id),money=p=>'£'+(p/100).toFixed(2),form=el('acceptJob'),key='devalec.quote.v1'
 const rows=()=>JSON.parse(sessionStorage.getItem(key)||'[]')
 let token,ref,seq=0
-function count(){el('basket').textContent='My quote ('+rows().length+')'}
+function count(){el('basket').textContent='My estimate ('+rows().length+')'}
 const post=async(path,data)=>{const r=await fetch('https://devalec-quotes.4siteonline.workers.dev/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();return r.json()}
 function save(lines){sessionStorage.setItem(key,JSON.stringify(lines));count()}
 window.addLine=line=>{el('view')?.close();save([...rows(),line]);openQuote()}
@@ -129,7 +129,7 @@ async function openQuote(){
  const n=++seq,lines=rows(),box=el('items'),sum=el('sum')
  if(!el('bag').open)el('bag').showModal()
  form.hidden=true;token=null;el('agree').checked=false;box.replaceChildren()
- sum.textContent=lines.length?'Checking prices…':'Your quotation is empty.'
+ sum.textContent=lines.length?'Checking prices…':'Your estimate is empty.'
  if(!lines.length)return
  try{
  const q=await post('quote',{lines})
@@ -145,7 +145,7 @@ async function openQuote(){
  })
  sum.textContent=q.token?q.ref+' · '+q.kind+' · Total '+money(q.total):'Some work needs pricing. Remove it or choose supply only before accepting.'
  ref=q.ref;token=q.token;form.hidden=!token
- }catch{if(n===seq)sum.textContent='Unable to verify prices. Please reopen the quotation.'}
+ }catch{if(n===seq)sum.textContent='Unable to verify prices. Please reopen the estimate.'}
 }
 el('basket').onclick=openQuote;el('back').onclick=()=>el('bag').close()
 window.addEventListener('pageshow',count);count()
@@ -155,8 +155,8 @@ form.onsubmit=async e=>{
  try{
  const q=await post('accept',{lines:rows(),ref,token,accept:true})
  token=null;save([]);form.reset();form.hidden=true;el('items').replaceChildren()
- el('sum').textContent='Test quotation accepted · '+q.ref+' · '+money(q.total)+'. No order placed or email sent.'
- }catch{el('sum').textContent='Acceptance not confirmed. Reopen the quote to review.';form.hidden=true}
+ el('sum').textContent='Test estimate accepted · '+q.ref+' · '+money(q.total)+'. No order placed or email sent.'
+ }catch{el('sum').textContent='Acceptance not confirmed. Reopen the estimate to review.';form.hidden=true}
  finally{el('acceptBtn').disabled=false}
 }
 })()
@@ -227,7 +227,7 @@ function selectMount(x){
  for(const a of listTV.children)a.classList.toggle('selected',a.dataset.model===x?.model)
  $('mountChoice').replaceChildren()
  if(x){
- $('mountChoice').append(node('p',x.model+' · '+gb(x.price+fit(x)[2])+' estimated parts · '+note(x)+' · Fitting to quote'),btn('Remove bracket',()=>selectMount(null)))
+ $('mountChoice').append(node('p',x.model+' · '+gb(x.price+fit(x)[2])+' estimated parts · '+note(x)+' · Fitting to estimate'),btn('Remove bracket',()=>selectMount(null)))
  $('mountChoice').querySelector('button').type='button'
  $('type').value=/motion|Pull/.test(x.type)?'Full motion':/Tilt/.test(x.type)?'Tilting':/Wall/.test(x.type)?'Advise me':'Fixed / low profile'
  }else $('mountChoice').textContent='No bracket selected · ask for advice'
@@ -302,7 +302,7 @@ for(let d of [-1,1]){
 }
 function packages(key,rows){
  for(let [title,copy] of rows){
- let a=node('article');a.append(node('small','SUPPLY & FITTING'),node('h2',title),node('p',copy),btn('Add to quote →',()=>addLine({review:title}),'main'))
+ let a=node('article');a.append(node('small','SUPPLY & FITTING'),node('h2',title),node('p',copy),btn('Add to estimate →',()=>addLine({review:title}),'main'))
  $(key).querySelector('.services').append(a)
  }}
 
@@ -374,7 +374,7 @@ async function loadHeating(){
  c.append(node('small',x.group.toUpperCase()),node('h3',x.name),node('small',x.brand+' · '+x.model+(x.plug?' · '+x.plug:'')),node('b',x.stock?x.stock+(x.status==='Remaining stock'?' remaining':' in stock'):x.status,'tag'))
  if(x.status!=='Discontinued'){
  c.append(node('strong',gb(x.price)),btn('Supply only',()=>addLine({id:x.id})))
- if(x.group!=='Accessories')c.append(btn('Add fitting to quote',() =>addLine({id:x.id,fit:true}),'main'))
+ if(x.group!=='Accessories')c.append(btn('Add fitting to estimate',() =>addLine({id:x.id,fit:true}),'main'))
  }
  $('heatGrid').append(c)
  }
