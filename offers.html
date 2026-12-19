@@ -254,6 +254,9 @@ async function start(){
 start().catch(()=>$('result').textContent='Could not load the catalogue. Please reload.')
 
 async function loadHeating(){
+ let gallery
+ function setPhoto(img){if(gallery)img.src=gallery.pics[gallery.ids[img.dataset.heater]]}
+ fetch('./heatphotos26.json').then(r=>r.json()).then(data=>{gallery=data;document.querySelectorAll('[data-heater]').forEach(setPhoto)}).catch(()=>{})
  const list=await (await fetch('./heating-261219.json?v=2')).json()
  for(const t of [...new Set(list.map(x=>x.group))].sort())$('heatGroup').add(new Option(t,t))
  function renderHeat(){
@@ -264,6 +267,15 @@ async function loadHeating(){
  $('heatGrid').replaceChildren()
  for(const x of a){
  const c=node('article'),label=x.brand+' '+x.model+' · '+x.name
+ const photo=document.createElement('img')
+ photo.alt=x.brand+' '+x.model
+ photo.dataset.heater=x.id
+ photo.style.cssText='width:100%;height:185px;object-fit:contain;background:white;border-radius:12px'
+ photo.decoding='async'
+ photo.hidden=true
+ photo.onload=()=>photo.hidden=false
+ setPhoto(photo)
+ c.append(photo)
  c.append(node('small',x.group.toUpperCase()),node('h3',x.name),node('small',x.brand+' · '+x.model+(x.plug?' · '+x.plug:'')),node('b',x.stock?x.stock+(x.status==='Remaining stock'?' remaining':' in stock'):x.status,'tag'))
  if(x.status!=='Discontinued'){
  c.append(node('strong',gb(x.price)),btn('Supply only',()=>add(label+' · Supply only',x.price)))
