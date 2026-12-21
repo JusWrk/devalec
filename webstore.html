@@ -29,6 +29,19 @@ section{margin:30px 0 60px;scroll-margin-top:14px}h1,h2,h3,p{margin:0 0 10px}h1{
 .services article{display:flex;flex-direction:column;gap:10px;padding:22px}
 .services h2{font-size:23px;margin:0}.services p{flex:1}
 @media(max-width:740px){.ads .ad{flex-basis:90%}#depart button{font-size:13px;padding:8px}.ad svg{height:41%}}
+
+.buyPick>.dropBox{grid-column:1/-1!important;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;background:#e6f7f3;border:1px solid #9ad6ca;border-radius:12px;padding:9px;color:#005e55;text-align:left;font:700 13px/1.35 system-ui;min-width:0}
+.buyPick>.dropBox~button:not(.confirmBuy){grid-row:2}
+.dropBox>label,label.dropFilter{display:flex!important;align-items:center;gap:7px;cursor:pointer;color:#00594f;font:700 13px/1.35 system-ui;margin:0}
+.dropBox input[type=checkbox],label.dropFilter input{appearance:auto!important;position:static!important;opacity:1!important;width:18px!important;height:18px!important;padding:0;flex:none;margin:0;accent-color:#00766d}
+.dropBox>.rodArea,.dropBox>.rodGuide{grid-area:2/1;min-width:0;margin-top:6px}
+.dropBox>.rodArea[hidden],.dropBox>.rodGuide[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.dropBox .rodArea strong{display:block;font-size:13px}
+.dropBox input[type=range]{display:block;width:100%;height:28px;min-height:0;padding:0;margin:0;accent-color:#00766d;cursor:pointer}
+.dropBox input[type=range][hidden]{display:none}
+.dropBox .rodArea div,.dropBox .rodGuide{font:500 12px/1.35 system-ui;color:#285a54}
+.dropBox .rodGuide b{margin-bottom:4px;color:#00685f}
+.dropFilter{margin:10px 0!important;background:#e2f7f3;padding:10px;border-radius:12px}
 </style>
 <style>
 header .mode{display:inline-flex;padding:4px;background:#def2ed;border:1px solid #94cec4;border-radius:40px;gap:2px;box-shadow:inset 0 1px 3px #00372e12}
@@ -379,15 +392,17 @@ function rodPanel(x,out){
  slider.setAttribute('aria-label','Downrod length in millimetres')
  const caption=node('span');label.append(check,caption)
  length.setAttribute('aria-live','polite')
- area.append(length,slider,info);box.append(label,area);out.prepend(box)
+ area.append(length,slider,info);area.className='rodArea'
+ const guide=node('div','','rodGuide'),lengths=rule.options.map(r=>r[0])
+ guide.append(node('b',rule.finish+' · '+(lengths.length>1?lengths[0]+'–'+lengths.at(-1):lengths[0])+' mm'),node('span',lengths.length>1?'Tick to choose a matching rod length.':'Tick to include the matching rod.'))
+ box.append(label,guide,area);out.prepend(box)
  box.dataset.fan=x.id
  box.paint=()=>{
  const opt=rodChoices.get(x.id)
  const extra=opt?3880+744*rule.options.indexOf(opt):0
- caption.textContent=opt?'Add downrod · +'+gb(extra):'Add downrod · '+(rule.options.length>1?'from ':'')+'£38.80'
- check.checked=!!opt;area.hidden=!opt
- if(opt){
- slider.value=rule.options.indexOf(opt);slider.hidden=rule.options.length===1
+ caption.textContent='Add downrod · +'+gb(extra||3880)
+ check.checked=!!opt;area.style.visibility=opt?'visible':'hidden';guide.style.visibility=opt?'hidden':'visible'
+ {const opt=rodChoices.get(x.id)||rule.options[0];slider.value=rule.options.indexOf(opt);slider.hidden=rule.options.length===1
  length.textContent=opt[0]+' mm · '+rule.finish
  slider.setAttribute('aria-valuetext',opt[0]+' mm')
  info.textContent=opt[2]?'Overall drop '+opt[2]+' mm':'Rod length only · final drop to confirm'
