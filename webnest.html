@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebNest enquiries | Electrix</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#183534;background:#eff8f5}
+*{box-sizing:border-box}body{margin:0}
+main{max-width:760px;margin:auto;padding:32px 18px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:24px 0 12px}
+p{margin:0 0 16px}a{color:#00615d}
+.panel{background:white;border:1px solid #b8d8d2;border-radius:16px;padding:clamp(15px,4vw,27px);margin:18px 0}
+fieldset{border:0;padding:0;margin:0 0 18px;min-inline-size:0}legend{font-weight:750;padding:0;margin-bottom:8px}
+.option{display:flex;gap:10px;align-items:start;padding:10px;margin-bottom:6px;border:1px solid #c9dfdb;border-radius:9px;cursor:pointer}
+.option:has(input:checked){background:#d9f1ec;border-color:#087577}
+.option input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:#087577}
+.field{display:block;margin:0 0 14px;font-weight:650}
+.field input,.field textarea{display:block;width:100%;font:inherit;font-weight:400;padding:9px 11px;border:1px solid #799c97;border-radius:8px;margin-top:5px}
+button,.facebook{display:inline-block;border:0;border-radius:9px;padding:10px 15px;background:#00615d;color:white;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #a95d00;outline-offset:3px}
+small{display:block;margin-top:9px}
+</style>
+</head>
+<body><div style="padding:6px;background:#083f40;color:white;text-align:center;font:600 12px system-ui">DevaLec preview &nbsp; · &nbsp; <a style="color:white" href="./">Back to services</a> &nbsp; · &nbsp; <a style="color:white" href="./#webstore">Webstore</a></div>
+<main>
+<a href="./">Back to Electrix</a>
+<h1>WebNest Studios</h1>
+<p>Like the Electrix site or want something similar for your own work?</p>
+<section class="panel" aria-label="Electrix on Facebook">
+<p><strong>Like this site on Facebook</strong></p>
+<a class="facebook" href="https://www.facebook.com/Electricians.EllesmerePort.Electrics/" target="_blank" rel="noopener">Open Electrix on Facebook ↗</a>
+</section>
+<form id="interest" class="panel">
+<fieldset aria-describedby="selection-status">
+<legend>What are you interested in?</legend>
+<label class="option"><input type="checkbox" name="interest" value="I like this site">Like this site</label>
+<label class="option"><input type="checkbox" name="interest" value="Get this site for my jobs">Get this site for your jobs</label>
+<label class="option"><input type="checkbox" name="interest" value="Other WebNest products">I’m interested in other WebNest products</label>
+</fieldset>
+<fieldset>
+<legend>Other WebNest products</legend>
+<label class="option"><input type="checkbox" name="interest" value="Business website">Business websites</label>
+<label class="option"><input type="checkbox" name="interest" value="Online quote or pricing tool">Online quotes and pricing tools</label>
+<label class="option"><input type="checkbox" name="interest" value="Digital job cards">Digital job cards</label>
+<label class="option"><input type="checkbox" name="interest" value="Booking and enquiry form">Booking and enquiry forms</label>
+</fieldset>
+<p id="selection-status" role="status"></p>
+<label class="field">Your name<input name="name" autocomplete="name" maxlength="100"></label>
+<label class="field">Your email<input name="email" type="email" autocomplete="email" maxlength="160"></label>
+<label class="field">Anything else you’d like us to know?<textarea name="message" rows="4" maxlength="650"></textarea></label>
+<button type="submit">Open email draft</button>
+<small>Your email app opens a draft addressed to Marc and Claire. Review it and press Send.</small>
+</form>
+</main>
+<script>
+const form = document.querySelector('#interest');
+const status = document.querySelector('#selection-status');
+form.addEventListener('change', () => { status.textContent = ''; });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const interests = data.getAll('interest');
+  if (!interests.length) {
+    status.textContent = 'Choose at least one checkbox.';
+    form.querySelector('input[type="checkbox"]').focus();
+    return;
+  }
+  const body = [
+    'WebNest enquiry from Electrix',
+    '',
+    ...interests.map(interest => '- ' + interest),
+    '',
+    'Name: ' + (data.get('name').trim() || 'Not provided'),
+    'Email: ' + (data.get('email').trim() || 'Reply to the sender'),
+    'Notes: ' + (data.get('message').trim() || 'None'),
+  ].join('\r\n');
+  location.href = 'mailto:4siteonline@gmail.com,rhindclaire@icloud.com'
+    + '?subject=' + encodeURIComponent('WebNest enquiry from Electrix')
+    + '&body=' + encodeURIComponent(body);
+  status.textContent = 'Review the draft in your email app, then press Send.';
+});
+</script>
+</body>
+</html>
