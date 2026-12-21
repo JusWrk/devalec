@@ -105,8 +105,8 @@ b.classList.toggle('up');mode.querySelector('a:not([aria-current])').click()})
 
 <section id="fans"><div id="fanStrip"></div><br><div class="row"><h1>Find your ceiling fan</h1><button id="reset">Clear filters</button></div>
 <p>Prices and stock recorded 17 December 2026. Confirm before ordering. Fitting assumes a suitable existing point and support, subject to survey.</p>
-<div class="panel"><div class="filters"><input id="query" type="search" placeholder="Search fan or reference" aria-label="Search fans"><select id="width" aria-label="Width"><option value="">All widths</option></select><select id="colour" aria-label="Finish"><option value="">All colours</option></select><select id="sort" aria-label="Sort"><option>Stock first</option><option>Lowest price</option><option>Highest price</option></select></div><div class="chips" id="checks"><label><input type="checkbox" id="stock">Stock recorded</label></div></div>
-<label class="dropFilter"><input type="checkbox" id="dropOnly">Show only fans with downrod options</label><p id="result" role="status">Loading the fan range…</p><div id="grid"></div><button hidden id="more">Show more fans</button></section>
+<div class="panel"><div class="filters"><input id="query" type="search" placeholder="Search fan or reference" aria-label="Search fans"><select id="width" aria-label="Width"><option value="">All widths</option></select><select id="colour" aria-label="Finish"><option value="">All colours</option></select><select id="sort" aria-label="Sort"><option>Stock first</option><option>Lowest price</option><option>Highest price</option></select></div><div class="chips" id="checks"><label><input type="checkbox" id="stock">Stock recorded</label><label><input type="checkbox" id="dropOnly">Drop rod available</label></div></div>
+<p id="result" role="status">Loading the fan range…</p><div id="grid"></div><button hidden id="more">Show more fans</button></section>
 <section id="tv" hidden><style>
 #sizer{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:4%;padding:20px 5%;background:#103637;color:white;border-radius:22px;margin:18px 0}
 #sizer svg{width:100%;max-height:210px}#sizer label{color:white;font-size:17px}#sizer output{display:block;font-size:38px;color:#80f0d9;font-weight:800}#sizer input{width:100%;accent-color:#65e6ca;cursor:pointer;padding:0;height:28px;margin:0}#sizer small{color:#cde5df;display:block}#sizer .ends{display:flex;justify-content:space-between;margin-bottom:8px}#presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:7px;margin-top:12px}#presets button{background:white;color:#006e65;font-size:18px;font-weight:800;padding:8px 0;min-height:44px;border:2px solid transparent;border-radius:11px}#presets button:hover{border-color:#52d8c3}#presets button[aria-pressed=true]{background:#67e6cf;color:#073d38;border-color:#b4fff0}#presets button:focus-visible{outline:2px solid white;outline-offset:2px}@media(max-width:480px){#presets{grid-template-columns:repeat(3,1fr)}}
@@ -230,7 +230,7 @@ parent.addEventListener('projectupdated',redraw)
 redraw()
 function returnToServices(e){if(window.parent!==window){e.preventDefault();window.parent.postMessage('electrix-services',location.origin)}}
 document.querySelectorAll('a[href="./"]').forEach(a=>a.addEventListener('click',returnToServices))
-</script><script type="module">
+</script><style>html body button.itemShare{display:flex!important;align-items:center;justify-content:center;gap:7px;grid-column:1/-1;width:100%;color:#00665b!important;background:#eaf7f5!important;font:700 14px system-ui;border:0;padding:9px;border-radius:12px}html body button.itemShare:hover{background:#d3efeb!important}html body dialog.pdfDialog{width:min(410px,94vw);padding:22px;border:0;border-radius:19px;background:white;color:#153c39}dialog.pdfDialog p{margin:10px 0;line-height:1.4}dialog.pdfDialog button,dialog.pdfDialog a{display:block;width:100%;text-decoration:none;text-align:center;background:#00685f;color:white;font:700 15px system-ui;border:0;border-radius:12px;margin-top:8px;padding:12px}dialog.pdfDialog button:last-child{background:#eff5f4;color:#164640}</style><dialog id="pdfShare26" class="pdfDialog"></dialog><script type="module">
 const range=await (async()=>{
 try{
 const response=await fetch('./range-261218.txt')
@@ -426,7 +426,7 @@ function prices(x,tv=false){
  const buttons=[]
  const confirm=btn('Add to basket',()=>{
  if(choice===null)return
- if(tv&&choice){selectMount(x);$('mountChoice').scrollIntoView({block:'center'})}
+ if(tv&&choice){if($('view').open)$('view').close();if(!fit(x)){choose(1,true);return}selectMount(x);$('mountChoice').scrollIntoView({block:'center'})}
  else addLine(tv?{id:'TV:'+x.model,note:note(x)}:{id:x.id,fit:choice,note:rodNote(x)})
  update(null)
  },'confirmBuy')
@@ -443,7 +443,7 @@ function prices(x,tv=false){
  const cost=node('b',price?gb(price):'To confirm');if(price)cost.dataset.base=price;b.append(cost)
  buttons.push(b);out.append(b)
  }
- out.append(hint,confirm);if(!tv)rodPanel(x,out);update(null);return out
+ out.append(hint,confirm,share26(x,()=>choice));if(!tv)rodPanel(x,out);update(null);return out
 }
 
 
@@ -460,9 +460,9 @@ function detail(x){
  for(let [k,v] of Object.entries({'Diameter':x.width?x.width+' cm':'Confirm size','Room size':x.room,...x.specs}))if(v)$('info').append(node('div',k+' · '+v))
  $('view').showModal();$('view').scrollTop=0
 }
-$('dropOnly').onchange=()=>render();
+
 function render(){
- let q=$('query').value.trim().toLowerCase(),features=[...document.querySelectorAll('#checks input:checked')].filter(i=>i.id!=='stock').map(i=>i.value)
+ let q=$('query').value.trim().toLowerCase(),features=[...document.querySelectorAll('#checks input:checked')].filter(i=>i.id!=='stock'&&i.id!=='dropOnly').map(i=>i.value)
  let rows=all.filter(x=>(!$('dropOnly').checked||rodIds[x.id])&&(!$('stock').checked||x.stock>0)&&(!$('width').value||String(x.width)===$('width').value)&&(!$('colour').value||x.colour===$('colour').value)&&features.every(f=>x.features.includes(f))&&(x.name+' '+x.id).toLowerCase().includes(q))
  if($('sort').selectedIndex)rows.sort((a,b)=>(a.price-b.price)*($('sort').selectedIndex===1?1:-1))
  $('grid').replaceChildren();$('result').textContent=rows.length+' matches · '+all.length+' fan listings · Select a photo for details'
@@ -474,12 +474,12 @@ function render(){
  $('more').hidden=rows.length<=limit
 }
 $('more').onclick=()=>{limit+=24;render()}
-$('reset').onclick=()=>{for(let el of document.querySelectorAll('#fans input')){if(el.type==='checkbox')el.checked=false;else el.value=''}for(let el of document.querySelectorAll('#fans select'))el.selectedIndex=0;limit=24;render()}
+$('reset').onclick=()=>{for(let el of document.querySelectorAll('#fans .panel input')){if(el.type==='checkbox')el.checked=false;else el.value=''}for(let el of document.querySelectorAll('#fans .panel select'))el.selectedIndex=0;limit=24;render()}
 async function start(){
  all=range.fans
  for(let k of ['width','colour'])for(let v of [...new Set(all.map(x=>x[k]).filter(Boolean))].sort(k==='width'?(a,b)=>a-b:undefined))$(k).add(new Option(v+(k==='width'?' cm':''),v))
  for(let t of new Set(all.flatMap(x=>x.features))){let l=node('label'),i=node('input');i.type='checkbox';i.value=t;l.append(i,t);$('checks').append(l)}
- restoreFields(['query','width']);fanRail();$('fans').oninput=()=>{limit=24;render()};render()
+ restoreFields(['query','width']);fanRail();document.querySelector('#fans .panel').oninput=()=>{limit=24;render()};render()
 }
 start().catch(()=>$('result').textContent='Could not load the catalogue. Please reload.')
 
@@ -512,14 +512,14 @@ async function loadHeating(){
  if(x.group==='Accessories') c.append(node('strong',gb(x.price)),btn('Supply only',()=>addLine({id:x.id})))
  else c.append(prices(x))
  }
- $('heatGrid').append(c)
+ if(!c.querySelector('.itemShare'))c.append(share26(x));$('heatGrid').append(c)
  }
  }
  restoreFields([...$('heatFilter').querySelectorAll('input,select')].map(e=>e.id));$('heatFilter').oninput=renderHeat
  $('heatClear').onclick=()=>{for(let s of $('heatFilter').querySelectorAll('select'))s.selectedIndex=0;$('heatQ').value='';renderHeat()}
  renderHeat()
 }
-loadHeating().catch(()=>$('heatCount').textContent='Heating unavailable. Please reload.')
+const heatingReady26=loadHeating().catch(()=>$('heatCount').textContent='Heating unavailable. Please reload.')
 restoreFields(['wall','finish','diagonal','findMount','styleMount','mass','priceOrder'])
 $('diagonal').dispatchEvent(new Event('input'))
 
@@ -554,6 +554,142 @@ for(const d of [-1,1])$(d===1?'evNext':'evPrev').onclick=()=>{
  evRail.scrollTo({left:d>0&&evRail.scrollLeft>=end-2?0:d<0&&evRail.scrollLeft<2?end:evRail.scrollLeft+d*(evRail.firstElementChild.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 drawEV()
+function quoteLink26(x){
+ const u=new URL(parent.location.pathname,parent.location.origin)
+ u.searchParams.set('item',x.id||'TV:'+x.model)
+ const r=rodChoices.get(x.id)
+ if(r)u.searchParams.set('rod',r[0])
+ u.hash='webstore'
+ return u.href
+}
+function sources26(x){
+ if(x.photos)return x.photos.map(p=>'https://juswrk-catalogue.4siteonline.workers.dev/images/'+p)
+ if(x.image||x.photo)return ['https://juswrk-catalogue.4siteonline.workers.dev/images/'+(x.image||x.photo)]
+ return []
+}
+async function photo26(url){
+ const im=new Image();im.crossOrigin='anonymous';im.src=url
+ await im.decode()
+ const c=document.createElement('canvas'),scale=Math.min(1,1250/Math.max(im.naturalWidth,im.naturalHeight))
+ c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale))
+ const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height)
+ return c.toDataURL('image/jpeg',.88)
+}
+async function photos26(x){
+ let urls=sources26(x)
+ if(!urls.length){
+ const g=await (await fetch('./heatphotos26.json')).json()
+ const src=g.pics[g.ids[x.id]]||g.pics[x.id];if(src)urls=[src]
+ }
+ return Promise.allSettled(urls.map(photo26))
+}
+async function pdf26(x,url,rod,choice,pics,logo){
+ if(!window.PDFLib)await new Promise((resolve,reject)=>{let lib=document.createElement('script');lib.src='/electrix/assets/pdf-lib.min.js';lib.onload=resolve;lib.onerror=reject;document.head.append(lib)})
+ const {PDFDocument,StandardFonts,rgb,PDFName,PDFString}=window.PDFLib
+ const doc=await PDFDocument.create(),page=doc.addPage([595,842]),font=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold)
+ const teal=rgb(0,.39,.36),dark=rgb(.035,.16,.18),sub=rgb(.27,.37,.38),pale=rgb(.91,.97,.96),white=rgb(1,1,1)
+ const clean=t=>String(t||'').replace(/″/g,'"').replace(/²/g,'2').replace(/[^\x20-\x7e\xa0-\xff–—‘’“”]/g,' ').replace(/\s+/g,' ').trim()
+ const rect=(x,y,width,height,color)=>page.drawRectangle({x,y:842-y-height,width,height,color})
+ function txt(t,x,y,size=11,f=font,color=dark,max=525,center=false){
+ t=clean(t);while(t.length&&f.widthOfTextAtSize(t,size)>max)t=t.slice(0,-1)
+ page.drawText(t,{x:center?x-f.widthOfTextAtSize(t,size)/2:x,y:842-y,font:f,size,color})
+ }
+ function block(t,x,y,w,n,size,f=font,col=sub){
+ const words=clean(t).split(' ')
+ for(let i=0;i<n&&words.length;i++){
+ let line=words.shift()
+ while(words.length&&f.widthOfTextAtSize(line+' '+words[0],size)<w-9)line+=' '+words.shift()
+ txt(line+(i===n-1&&words.length?'...':''),x,y+i*(size+4),size,f,col,w)
+ }}
+ function link(href,x,y,w,h){
+ const ann=doc.context.obj({Type:'Annot',Subtype:'Link',Rect:[x,842-y-h,x+w,842-y],Border:[0,0,0],A:{Type:'Action',S:'URI',URI:PDFString.of(href)}})
+ page.node.addAnnot(doc.context.register(ann))
+ }
+ async function image(data,x,y,w,h){
+ const pic=await doc.embedJpg(data),s=Math.min(w/pic.width,h/pic.height)
+ page.drawImage(pic,{x:x+(w-pic.width*s)/2,y:842-y-(h+pic.height*s)/2,width:pic.width*s,height:pic.height*s})
+ }
+ const name=x.name||x.detail||x.model,id=x.id||'TV:'+x.model
+ doc.setTitle('JusWrk | '+clean(name));doc.setAuthor('JusWrk')
+ if(logo)await image(logo,32,14,140,48);else txt('JusWrk',32,49,30,bold,teal)
+ txt('PRODUCT ESTIMATE',397,33,13,bold,teal)
+ txt(new Date().toLocaleDateString('en-GB',{dateStyle:'medium'})+'  /  '+id,397,51,10,font,sub,170)
+ rect(32,72,531,2,teal)
+ block(name,32,104,531,2,19,bold,dark)
+ const images=pics.filter(p=>p.status==='fulfilled')
+ if(images.length){
+ await image(images[0].value,32,141,images.length===1?531:322,270)
+ for(let j=1;j<images.length;j++)await image(images[j].value,362+((j-1)%2)*103,143+Math.floor((j-1)/2)*136,96,128)
+ }else txt('View product photos online',297,276,15,bold,teal,500,true)
+ link(url,32,140,531,272)
+ txt(x.sharedPhoto?'Representative image':images.length<pics.length?'Some photos unavailable · open the item online':(images.length+' product photo'+(images.length===1?'':'s')),32,429,9,font,sub)
+ const specs=[x.brand,x.model,x.width&&'Diameter '+x.width+' cm',x.colour,x.kw&&x.kw+' kW',x.type,x.max&&'Up to '+x.max+' inches',x.load&&x.load+' kg max',x.group,x.plug,...(x.features||[])].filter(Boolean)
+ block(specs.join('  ·  '),32,454,531,2,12,bold,teal)
+ block(x.description||x.detail||x.name,32,495,531,3,11)
+ const extra=rod?3880+744*rodOptions[rodIds[x.id]].options.indexOf(rod):0
+ txt(rod?'Downrod included · '+rod[0]+' mm · '+rodOptions[rodIds[x.id]].finish+' · '+gb(extra)+' · Fit to confirm':x.photos?'Standard mounting · No optional downrod selected':x.kw?'Cable run and additional works excluded':'',32,555,11,bold)
+ const prices=[x.price?gb(x.price+extra):'To confirm',x.group==='Accessories'?'Supply only':x.fee&&x.price?gb(x.price+x.fee+extra):'To confirm']
+ for(let i=0;i<2;i++){
+ const left=32+i*270,active=choice===Boolean(i)
+ rect(left,571,261,74,active?teal:pale)
+ txt((i?'FITTED':'SUPPLY ONLY')+(active?' · SELECTED':''),left+15,595,10,bold,active?white:teal)
+ txt(prices[i],left+15,628,22,bold,active?white:dark)
+ }
+ txt('Estimate subject to availability, suitability and confirmation of installation requirements.',32,667,10,font,sub)
+ const wa='https://wa.me/447799123067?text='+encodeURIComponent('Hi Marc, can we discuss '+name+' ('+id+')'+(rod?' with the '+rod[0]+' mm '+rodOptions[rodIds[x.id]].finish+' downrod':'')+'? '+url)
+ rect(32,686,531,48,teal);txt('WhatsApp me about this item',297,716,16,bold,white,510,true);link(wa,32,686,531,48)
+ rect(32,741,531,42,pale);txt('INSTANT ITEM QUOTE',297,767,13,bold,teal,510,true);link(url,32,741,531,42)
+ txt('JusWrk    /    07799 123 067',297,814,10,bold,sub,510,true);link('tel:+447799123067',190,792,215,35)
+ return new File([await doc.save()],'JusWrk-'+id.replace(/[^a-z0-9_-]/ig,'-')+'.pdf',{type:'application/pdf'})
+}
+function share26(x,getChoice=()=>null){
+ const b=btn('',async()=>{
+ const d=$('pdfShare26'),title=node('h2','Share item PDF'),status=node('p','Preparing product photos…'),close=btn('Close',()=>d.close())
+ const url=quoteLink26(x),rod=rodChoices.get(x.id),choice=getChoice()
+ d.replaceChildren(title,node('p',x.name||x.detail),status,close);
+ d.onclose=()=>d.replaceChildren();d.showModal()
+ try{
+ const [pics,logo]=await Promise.all([photos26(x),photo26('/electrix/assets/juswrk-logo.png').catch(()=>null)])
+ if(!d.open)return
+ const file=await pdf26(x,url,rod,choice,pics,logo)
+ if(!d.open)return
+ const a=node('a','Download PDF');a.href=URL.createObjectURL(file);a.download=file.name;window.syncShop?.()
+ const count=pics.filter(i=>i.status==='fulfilled').length
+ status.textContent='One page · '+count+' of '+pics.length+' photos included'+(count<pics.length?' · Some photos could not load.':'')
+ if(navigator.canShare?.({files:[file]})){
+ const send=btn('Share PDF',async()=>{try{await navigator.share({files:[file],title:file.name})}catch(e){if(e.name!=='AbortError')status.textContent='Download the PDF to attach it manually.'}})
+ d.insertBefore(send,close)
+ }
+ d.insertBefore(a,close);window.syncShop?.();d.onclose=()=>{URL.revokeObjectURL(a.href);d.replaceChildren()}
+ }catch(e){status.textContent='Unable to prepare the PDF. Please retry.';console.error(e)}
+ },'itemShare')
+ b.type='button';b.title='Share item PDF';b.setAttribute('aria-label','Share PDF for '+(x.name||x.model))
+ b.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5 15.4 17.5"/></svg> Share PDF'
+ return b
+}
+async function open26(){
+ const query=new URLSearchParams(parent.location.search),id=query.get('item')
+ if(!id)return
+ if(id.startsWith("H"))await heatingReady26
+ const x=products.get(id)
+ if(!x)return
+ const r=rodOptions[rodIds[id]]?.options.find(row=>row[0]===Number(query.get('rod')))
+ if(r){rodChoices.set(id,r);document.querySelectorAll('.dropBox').forEach(el=>{if(el.dataset.fan===id)el.paint()})}
+ const tv=id.startsWith('TV:'),i=x.photos?0:tv?1:x.image?3:2
+ choose(i,false)
+ if(x.photos){detail(x);return}
+ const info=$('info');$('ref').textContent='JUSWRK / '+id;$('thumbs').replaceChildren();$('big').alt=x.name||x.model
+ const src=sources26(x)[0]||(await photos26(x))[0]?.value
+ if(src)$('big').src=src;else $('big').removeAttribute('src')
+ info.replaceChildren(node('h2',x.name||x.detail),node('p',x.model))
+ if(x.status==='Discontinued')info.append(node('p','Discontinued'))
+ else if(x.group==='Accessories')info.append(btn('Supply only · '+gb(x.price),()=>addLine({id:x.id})),share26(x))
+ else if(tv&&!fit(x))info.append(btn('Check screen size and VESA',()=>{$('view').close();choose(1,true)}),share26(x))
+ else info.append(prices(x,tv))
+ $('view').showModal();$('view').scrollTop=0
+}
+open26()
+
 </script><script>
 (()=>{
  const rail=document.getElementById('departRail'),nav=document.getElementById('depart')
@@ -605,7 +741,7 @@ if(frameElement){
   if(!rect.width)return
   const y=Math.max(0,-rect.top)
   root.style.setProperty('--shop-scroll',y+'px')
-  const dialog=document.querySelector('dialog[open]')
+  const dialog=document.querySelector('#pdfShare26[open]')||document.querySelector('dialog[open]')
   if(dialog){
    const room=parent.innerHeight-Math.max(rect.top,0)
    root.style.setProperty('--modal-height',Math.max(100,room-24)+'px')
