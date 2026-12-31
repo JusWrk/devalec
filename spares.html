@@ -59,13 +59,13 @@ function product(p){
  const card=node('article'),bottom=node('div'),amount=node('b'),f=node('input'),st=node('span','Checking stock…'),quote=node('button','PDF quote')
  const valid=Number.isInteger(p.pricePence)&&p.pricePence>0
  const bulb=p.category==='Appliance bulbs';f.type='checkbox';f.checked=bulb&&single===p.id&&params.get('fit')==='1'
- const refresh=()=>{amount.textContent=valid?cash(p.pricePence+(f.checked?1000:0)):'Ask for price'}
+ const refresh=()=>{amount.textContent=valid?cash(p.pricePence+(f.checked?880:0)):'Ask for price'}
  refresh();f.onchange=()=>{refresh();if(single)history.replaceState(null,'','?item='+p.id+(f.checked?'&fit=1':''))};bottom.className='bottom';st.className='stock';st.dataset.id=p.id;watch.observe(st)
  const open=()=>openQuote(p,f.checked)
  card.append(p.photo?pic(p):node('small','Photo pending'),shareIcon(p.title,open),node('strong',p.title),node('small',[p.brand,p.part].filter(Boolean).join(' · ')))
  if(rows.some(x=>x.id!==p.id&&x.part===p.part&&x.brand===p.brand))card.append(node('small','Ref '+p.id.toUpperCase()))
  bottom.append(st,amount)
- if(bulb){const label=node('label');label.append(f,'Fit one bulb +£10');bottom.append(label)}
+ if(bulb){const label=node('label');label.append(f,'Fit one bulb +£8.80');bottom.append(label)}
  quote.className='quote';quote.onclick=open;bottom.append(quote);card.append(bottom);return card
 }
 let objectURL,serial=0
@@ -73,7 +73,7 @@ $('#close').onclick=()=>box.close()
 box.onclose=()=>{serial++;if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null}
 async function openQuote(p,fit){
  const seq=++serial,link=new URL('?item='+encodeURIComponent(p.id)+(fit?'&fit=1':''),location.href).href
- const save=$('#save'),send=$('#send'),notice=$('#notice'),sum=p.pricePence+(fit?1000:0)
+ const save=$('#save'),send=$('#send'),notice=$('#notice'),sum=p.pricePence+(fit?880:0)
  $('dialog h2').textContent=p.title;$('#details').textContent=[p.brand,p.part,fit?'Includes fitting one bulb':'Supply only',p.pricePence?cash(sum):'Ask for price'].join(' · ')
  save.hidden=send.hidden=true;notice.textContent='Preparing quote…';box.showModal()
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);notice.textContent='Item link copied'}catch{prompt('Copy item link',link)}}
@@ -106,8 +106,8 @@ function makePDF(p,fit,link,header,img,stock){
  if(img)imageAt(img,68,top+20,608,573-top);else label('Photo pending',300,top+110,19,teal)
  label(stockText(stock),42,647,19,teal);label(stock?.checked?'Supplier check  ·  '+stamp(stock.checked):'Confirm availability before ordering',387,647,14,ink,500,310)
  label('Supply   ×   1',42,695,19);label(cash(p.pricePence),565,695,20,ink,700,132)
- label(fit?'Fit one accessible appliance bulb':'Supply only · fitting excluded',42,735,17,ink,500);label(fit?'£10.00':'—',565,735,18)
- block(40,761,664,80,teal);label('Total',61,811,28,'white');label(cash(p.pricePence+(fit?1000:0)),484,814,37,'white',700,203)
+ label(fit?'Fit one accessible appliance bulb':'Supply only · fitting excluded',42,735,17,ink,500);label(fit?'£8.80':'—',565,735,18)
+ block(40,761,664,80,teal);label('Total',61,811,28,'white');label(cash(p.pricePence+(fit?880:0)),484,814,37,'white',700,203)
  label('Subject to availability and a check against your appliance model.',42,879,17,ink,500)
  label('Delivery and additional work are excluded. Stock is not reserved.',42,906,16,ink,500)
  block(0,935,744,118,ink);label('Ellesmere Port Electrical Services',40,978,22,'white');label('07799 123 067',40,1018,25,'white');label('View this item  →',514,999,18,'#96f4d7')

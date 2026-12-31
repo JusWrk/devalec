@@ -737,7 +737,7 @@ ul{list-style:none;left:273px;top:276px;padding:0;font:bold 13.9px/1.02 Arial;le
 footer{left:4px;bottom:5px;width:642px;height:83px;border-radius:15px;background:linear-gradient(115deg,#003f40,#007c70,#004849);color:white;overflow:hidden;display:flex;align-items:center}
 .call{margin-left:27px;background:linear-gradient(#ffd13d,#ffb300);color:#061917;font:bold italic 30px/50px Arial;letter-spacing:-1px;border-radius:11px;transform:skew(-12deg);padding:0 15px;box-shadow:0 4px 7px #002e2c77}.call span{display:block;transform:skew(12deg)}
 .contact{margin-left:22px;border-left:2px solid #ffcd23;padding-left:18px;display:grid;line-height:1}.phone{font:900 45px/.92 Arial;letter-spacing:-1px}.url{font-size:21px;font-style:italic;letter-spacing:1.5px}
-#share{position:absolute;bottom:0;right:0;width:87px;height:83px;border:0;background:#008e82;clip-path:polygon(100% 0,100% 100%,0 100%);cursor:pointer;color:white}
+#share{position:absolute;bottom:0;right:0;width:87px;height:83px;border:0;background:linear-gradient(to bottom right,transparent 49%,#008e82 50%);cursor:pointer;color:white}
 #share:hover,#share:focus-visible{background:#00a093}#share svg{position:absolute;right:9px;bottom:9px;width:34px;height:34px;fill:white}#share:focus-visible{outline:4px solid #ffca00;outline-offset:-5px}
 #status{position:fixed;bottom:4px;background:#003f40;color:white;padding:8px 15px;border-radius:12px}#status:empty{display:none}
 @media print{body{background:white;display:block;min-height:0}main{width:100%;box-shadow:none}#status{display:none}article{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
@@ -828,13 +828,96 @@ host.renderBoard=(n,rate,rail)=>{
  q('.scope').textContent=(document.getElementById('rateSource').textContent.includes('Offline')?'Indicative price. ':'')+'Domestic replacement subject to survey and circuit checks. Remedial work quoted separately.'
  fit()
 }
-by('share').onclick=async()=>{
- const dest=new URL(location.pathname,location.origin);dest.searchParams.set('board',selected);dest.hash='board-ad'
- const text=selected+'-way fuseboard replacement · '+q('.price b').textContent+' · subject to survey'
- try{if(navigator.share){await navigator.share({title:'DevaLec',text,url:dest.href});return}
- await navigator.clipboard.writeText(dest.href);by('status').textContent='Board link copied';setTimeout(()=>by('status').textContent='',3500)
- }catch(e){if(e.name!=='AbortError')prompt('Copy this board link',dest.href)}
+function pdfBytes(c,link){
+ const jpg=atob(c.toDataURL('image/jpeg',.94).split(',')[1]),draw='q 595 0 0 842 0 0 cm /Photo Do Q'
+ const action=(rect,url)=>'<< /Type /Annot /Subtype /Link /Rect ['+rect+'] /Border [0 0 0] /A << /S /URI /URI ('+url+') >> >>'
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Photo 4 0 R >> >> /Contents 5 0 R /Annots [6 0 R 7 0 R 8 0 R 9 0 R] >>','<< /Type /XObject /Subtype /Image /Width 1488 /Height 2105 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream','<< /Length '+draw.length+' >>\nstream\n'+draw+'\nendstream',action('395 0 595 59',link),action('0 0 213 59','tel:+447799123067'),action('0 761 595 842','https://juswrk.github.io/devalec/'),action('213 0 395 59','https://www.facebook.com/Electricians.EllesmerePort.Electrics/')]
+ let s='%PDF-1.4\n',offsets=''
+ objects.forEach((o,i)=>{offsets+=String(s.length).padStart(10,'0')+' 00000 n \n';s+=(i+1)+' 0 obj\n'+o+'\nendobj\n'})
+ const start=s.length;s+='xref\n0 10\n0000000000 65535 f \n'+offsets+'trailer\n<< /Size 10 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF'
+ return new Blob([Uint8Array.from(s,x=>x.charCodeAt(0))],{type:'application/pdf'})
 }
+
+const button=document.createElement('button')
+button.type='button';button.textContent='Share or download board quote'
+button.style.cssText='width:100%;margin:14px 0 0;padding:13px;background:#006e66;color:white;font:700 16px Arial;border:0;border-radius:12px;cursor:pointer'
+root.append(button)
+const dialog=document.createElement('dialog')
+dialog.style.cssText='box-sizing:border-box;width:min(445px,94vw);max-height:92dvh;overflow:auto;padding:22px;border:2px solid #00796f;border-radius:18px;color:#073f40;font:16px/1.45 Arial;background:white;margin:auto'
+dialog.innerHTML=`<style>dialog::backdrop{background:#003d3dcc}dialog button,dialog a{box-sizing:border-box;text-align:center;display:block;width:100%;padding:12px 6px;margin:8px 0;color:#00675d;font:700 16px Arial;background:white;border:1px solid teal;border-radius:12px;cursor:pointer}dialog [hidden]{display:none}dialog h2{margin:10px 0;font-size:25px}dialog #dismiss{margin:0 0 5px auto;border:0;width:auto;padding:4px}dialog #sendBoard{background:#00675d;color:white}dialog input{font:inherit;color:inherit;width:100%;padding:7px;border:1px solid teal;border-radius:8px}</style><button type="button" id="dismiss">Close ×</button><strong id="kind"></strong><h2></h2><div id="summary"></div><p>Replacement of an existing domestic board. Subject to site assessment. Remedial work is quoted separately.</p><label>Preferred date (optional, not a booking)<input type="date" id="preferred"></label><p id="progress" role="status"></p><button type="button" id="sendBoard">Share PDF</button><a id="getBoard">Download PDF</a><button type="button" id="linkBoard">Copy advert link</button>`
+root.append(dialog)
+const ctl=s=>dialog.querySelector(s)
+let boardUrl,version=0
+ctl('#dismiss').onclick=()=>dialog.close()
+function clearFile(){version++;if(boardUrl)URL.revokeObjectURL(boardUrl);boardUrl=null;ctl('#getBoard').removeAttribute('href');ctl('#getBoard').hidden=ctl('#sendBoard').hidden=true}
+dialog.onclose=clearFile
+const boardDate=ctl('#preferred')
+function picture(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src})}
+function advertImage(){
+ const clone=q('article').cloneNode(true)
+ clone.style.transform='none';clone.style.font='16px Arial'
+ clone.querySelectorAll('button').forEach(x=>x.remove())
+ const css=document.createElement('style');css.textContent=q('style').textContent+' article{transform:none!important} .installed img{transition:none!important}'
+ clone.prepend(css)
+ const xml=new XMLSerializer().serializeToString(clone)
+ return picture('data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1300" viewBox="0 0 650 650"><foreignObject width="650" height="650">'+xml+'</foreignObject></svg>'))
+}
+function boardPDF(n,price,live,date,link,header,art,issued,reference){
+ const c=document.createElement('canvas');c.width=1488;c.height=2105
+ const ctx=c.getContext('2d');ctx.scale(2,2)
+ const ink='#073f40',teal='#00776d'
+ function rect(y,h,color){ctx.fillStyle=color;ctx.fillRect(0,y,744,h)}
+ function word(t,x,y,size=16,color=ink,weight=500,width=666){ctx.fillStyle=color;ctx.font=weight+' '+size+'px Arial';ctx.fillText(t,x,y,width)}
+ rect(0,1053,'white')
+ ctx.drawImage(header,12,4,720,720*header.height/header.width)
+ rect(95,66,ink);word(live?'ELECTRIX   /   FUSEBOARD QUOTATION':'ELECTRIX   /   INDICATIVE ESTIMATE',32,122,18,'white',700)
+ word('Ref '+reference,32,145,14,'#a5efe1',600)
+ word(issued,515,135,16,'white',600,200)
+ ctx.drawImage(art,91,170,562,562)
+ word('Scope of work',38,761,21,teal,700)
+ word('Replace one existing domestic board with the illustrated '+n+'-way unit.',38,789)
+ word('Includes circuit labelling, inspection, testing, commissioning and certification.',38,812)
+ word('On arrival we assess the supply, earthing and existing circuits for suitability',38,835)
+ word('under the current BS 7671 requirements. Remedial work is quoted separately.',38,858)
+ word(date?'Preferred date: '+date+'  ·  Subject to confirmation.':'Installation date to be agreed after assessment. No booking has been made.',38,890,16,teal,600)
+ rect(909,70,teal);word(live?'Total for one board, supplied and fitted':'Indicative total • live rates unavailable',38,953,21,'white',700,466)
+ word(price,524,955,34,'white',700,185)
+ rect(979,75,ink);word('07799 123 067',38,1025,20,'white',700)
+ word('Facebook',308,1025,17,'white',700);word('View this board  →',534,1025,17,'white',700)
+ return pdfBytes(c,link)
+}
+async function showBoard(){
+ const n=selected,price=q('.price b').textContent,live=document.getElementById('rateSource').textContent.includes('Live board rates')
+ const url=new URL('./',location.href);url.searchParams.set('board',n);url.hash='board-ad'
+ const now=new Date(),issued=now.toLocaleString('en-GB',{timeZone:'Europe/London',dateStyle:'medium',timeStyle:'short'})
+ const reference='FB-'+n+'-'+now.getTime().toString(36).toUpperCase()
+ boardDate.min=now.toLocaleDateString('sv-SE',{timeZone:'Europe/London'});boardDate.value=''
+ ctl('#kind').textContent=live?'ELECTRIX / SINGLE BOARD QUOTE':'ELECTRIX / INDICATIVE ESTIMATE'
+ ctl('h2').textContent=n+'-way fuseboard replacement'
+ ctl('#summary').textContent=price+' • Supply and installation'
+ const state=ctl('#progress'),send=ctl('#sendBoard'),save=ctl('#getBoard')
+ ctl('#linkBoard').onclick=async()=>{try{await navigator.clipboard.writeText(url.href);state.textContent='Advert link copied'}catch{prompt('Copy advert link',url.href)}}
+ clearFile();dialog.showModal()
+ const assets=Promise.all([picture('./quote-header.png'),advertImage()])
+ async function build(){
+  clearFile();let seq=version
+  if(!boardDate.validity.valid){state.textContent='Choose today or a future date.';return}
+  const date=boardDate.value?new Date(boardDate.value+'T12:00:00').toLocaleDateString('en-GB',{dateStyle:'long'}):''
+  state.textContent='Preparing PDF…'
+  try{
+   const [header,art]=await assets
+   if(seq!==version)return
+   const blob=boardPDF(n,price,live,date,url.href,header,art,issued,reference)
+   save.download='Electrix-'+reference+(live?'-quote':'-estimate')+'.pdf';save.href=boardUrl=URL.createObjectURL(blob);save.hidden=false
+   const payload={files:[new File([blob],save.download,{type:'application/pdf'})]}
+   if(navigator.canShare?.(payload)){send.hidden=false;send.onclick=async()=>{try{await navigator.share(payload)}catch(e){if(e.name!=='AbortError')state.textContent='Download the PDF to share it.'}}}
+   state.textContent=live?'Quote ready • '+reference:'Estimate only. Refresh for live prices.'
+  }catch(e){state.textContent='PDF unavailable. Please retry or copy the advert link.';console.warn('Board PDF unavailable',e)}
+ }
+ boardDate.oninput=build;build()
+}
+button.onclick=by('share').onclick=showBoard
+
 })()
 </script></body></html>
 
