@@ -1,25 +1,127 @@
 <!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Appliance spares | DevaLec</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:24px 4%;font:16px/1.45 system-ui;color:#123f40;background:#f6fbfa}a,button,input{color:#006961;font:700 1rem system-ui}h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.045em;margin:24px 0 12px}input,button,article{background:white;border:2px solid #00867e;border-radius:15px;padding:12px}input{width:100%;font-size:18px}button{cursor:pointer}button:hover,button:focus-visible{box-shadow:0 5px 18px #005e5926;background:#e0faf5}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(195px,46%),1fr));gap:14px}main button{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}figure{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;min-height:0;flex:1;margin:0;grid-template-rows:1fr 1fr}img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:7px;background:white}figure img:only-child{grid-area:1/1/3/3}figure img:first-child:nth-last-child(2),figure img:first-child:nth-last-child(2)+img{grid-row:span 2}small{font-size:13px;color:#436864}article{overflow-wrap:anywhere}article img{height:135px}article strong{display:block;margin:8px 0}nav{display:flex;align-items:center;gap:15px;margin:18px 0} @media(max-width:550px){main button{font-size:14px;padding:6px}main{gap:9px}}</style>
-<a href="./webstore.html">← Webstore</a><h1>Appliance spares</h1>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:24px 4%;font:16px/1.45 system-ui;color:#123f40;background:#f6fbfa}a,button,input{color:#006961;font:700 1rem system-ui}h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.045em;margin:24px 0 12px}input,button,article{background:white;border:2px solid #00867e;border-radius:15px;padding:12px}input{width:100%;font-size:18px}button{cursor:pointer}button:hover,button:focus-visible{box-shadow:0 5px 18px #005e5926;background:#e0faf5}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(195px,46%),1fr));gap:14px}main button{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}figure{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;min-height:0;flex:1;margin:0;grid-template-rows:1fr 1fr}img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:7px;background:white}figure img:only-child{grid-area:1/1/3/3}figure img:first-child:nth-last-child(2),figure img:first-child:nth-last-child(2)+img{grid-row:span 2}small{font-size:13px;color:#436864}article{overflow-wrap:anywhere}article img{height:135px}article strong{display:block;margin:8px 0}nav{display:flex;align-items:center;gap:15px;margin:18px 0} @media(max-width:550px){main button{font-size:14px;padding:6px}main{gap:9px}}
+article{position:relative;display:flex;flex-direction:column;min-width:0;padding:12px}
+article strong{font-size:15px;line-height:1.32}article small{display:block}article .bottom{margin-top:auto;padding-top:12px}
+article b{color:#005d56;font-size:23px;display:block}article label{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:650;margin:5px 0}article input{width:18px;height:18px;accent-color:#00776d;flex:none}
+.stock{font-weight:700;color:#406461;font-size:13px;margin:7px 0;display:block}.yes{color:#007254}.no{color:#a04318}
+main .share{position:absolute;top:6px;right:6px;background:#006e66;color:white;padding:9px;border:2px solid white;border-radius:50%;width:43px;height:43px;box-shadow:0 2px 6px #003d4433}
+main .share:hover,main .share:focus-visible{background:#00433d}main .share svg{width:23px;height:23px;fill:currentColor}
+.group{position:relative;min-width:0}.group>button:first-child{width:100%;height:100%}.group .share{width:36px;height:36px;padding:6px}
+main .quote{aspect-ratio:auto;width:100%;padding:9px;font-size:14px;margin-top:8px}
+dialog{max-width:min(440px,94vw);border:2px solid teal;border-radius:20px;color:#10423f;padding:20px}dialog::backdrop{background:#002e30aa}
+dialog button,dialog a{display:block;text-align:center;width:100%;margin:9px 0}dialog #send{background:#006c65;color:#fff}dialog #close{padding:6px;width:auto;margin-left:auto;border:0}dialog h2{margin:5px 0;line-height:1.2}
+[hidden]{display:none!important}button:disabled{opacity:.6}
+@media(max-width:450px){body{padding:14px 10px}article{padding:8px}article img{height:118px}article strong{font-size:14px}article .bottom b{font-size:21px}}
+</style>
+<a href="./#webstore">← Webstore</a><h1>Appliance spares</h1>
 <input type="search" id="q" placeholder="Search by part, brand or model" aria-label="Search appliance spares" list="ideas"><datalist id="ideas"></datalist>
 <nav><button id="reset">All categories</button><span id="status" role="status">Loading parts…</span></nav>
-<main></main><p>Check your appliance model before ordering. Ask us to confirm compatibility, availability and price.</p>
+<main></main><p>Check your appliance model before ordering. Ask us to confirm compatibility, availability and price. Fitting covers one accessible appliance bulb only. Stock is checked with the supplier and may change.</p>
+<dialog id="shareBox"><button id="close">Close ×</button><small> ELECTRIX &nbsp; / &nbsp; SINGLE ITEM QUOTE</small><h2></h2><p id="details"></p><p id="notice" role="status"></p><button id="send">Share PDF</button><a id="save">Download quote PDF</a><button id="copy">Copy item link</button><a href="tel:+447799123067">Call 07799 123 067</a></dialog>
 <script>
 const $=s=>document.querySelector(s),grid=$('main'),q=$('#q'),count=$('#status')
-let rows=[],cat=''
+let rows=[],cat='',single='';const params=new URLSearchParams(location.search)
 function node(tag,str){let n=document.createElement(tag);n.textContent=str||'';return n}
 function pic(p){let i=node('img');i.alt='';i.loading='lazy';i.onerror=()=>i.replaceWith(node('small','Photo pending'));i.src='https://juswrk-catalogue.4siteonline.workers.dev/images/'+p.photo;return i}
 function draw(){
- grid.replaceChildren()
- let term=q.value.trim().toLowerCase(),res=rows.filter(p=>(!cat||cat===p.category)&&term.split(/\s+/).every(t=>[p.category,p.title,p.part,p.brand].join(' ').toLowerCase().includes(t)))
- count.textContent=(cat?cat+' · ':'')+res.length+' parts'
+ watch.disconnect();grid.replaceChildren()
+ let term=q.value.trim().toLowerCase(),res=rows.filter(p=>(!single||p.id===single)&&(!cat||cat===p.category)&&term.split(/\s+/).every(t=>[p.category,p.title,p.part,p.brand].join(' ').toLowerCase().includes(t)))
+ count.textContent=(cat?cat+' · ':'')+res.length+(res.length===1?' part':' parts')
  if(!res.length){count.textContent='No matches. Try a shorter reference.';return}
- if(!cat&&!term){for(let name of new Set(rows.map(p=>p.category))){
+ if(!single&&!cat&&!term){for(let name of new Set(rows.map(p=>p.category))){
  let group=rows.filter(p=>p.category===name),btn=node('button'),f=node('figure')
  for(let photo of [...new Set(group.map(p=>p.photo).filter(Boolean))].slice(0,4))f.append(pic({photo}))
- btn.append(f,node('span',name),node('small',group.length===1?'1 part':group.length+' parts'));btn.onclick=()=>{cat=name;draw();window.scrollTo(0,0);q.focus({preventScroll:true})};grid.append(btn)
- }}else for(let p of res){let card=node('article');card.append(p.photo?pic(p):node('small','Photo pending'),node('strong',p.title),node('small',[p.brand,p.part].filter(Boolean).join(' · ')));grid.append(card)}
+ btn.append(f,node('span',name),node('small',group.length===1?'1 part':group.length+' parts'));btn.onclick=()=>{single="";cat=name;history.replaceState(null,"","?category="+encodeURIComponent(name));draw();window.scrollTo(0,0);q.focus({preventScroll:true})};let groupCard=node("div");groupCard.className="group";groupCard.append(btn,shareIcon(name,()=>shareGroup(name)));grid.append(groupCard)
+ }}else for(let p of res)grid.append(product(p))
 }
-q.oninput=draw;$('#reset').onclick=()=>{cat=q.value='';draw()}
-async function init(){try{rows=await fetch('https://devalec-spares.4siteonline.workers.dev/spares').then(r=>r.json());if(!rows.length)throw Error();for(let v of new Set(rows.flatMap(p=>[p.part,p.brand,p.title,p.category]).filter(Boolean)))$('#ideas').append(new Option(v,v));draw()}catch{count.textContent='Catalogue unavailable. Please reload to try again.';$('#reset').disabled=q.disabled=true}}init()
+q.oninput=()=>{if(single){single='';history.replaceState(null,'',location.pathname)}draw()};$('#reset').onclick=()=>{single=cat=q.value='';history.replaceState(null,'',location.pathname);draw()}
+const cash=v=>'£'+(v/100).toFixed(2),stockMap=new Map(),pending=new Map(),box=$('#shareBox')
+function shareIcon(name,fn){
+ const b=node('button');b.className='share';b.setAttribute('aria-label','Share '+name)
+ b.innerHTML='<svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="3" fill="none" d="M18 5L6 12l12 7"/><circle cx="18" cy="5" r="4"/><circle cx="6" cy="12" r="4"/><circle cx="18" cy="19" r="4"/></svg>';b.onclick=fn;return b
+}
+async function shareGroup(name){
+ const url=new URL('?category='+encodeURIComponent(name),location.href).href
+ try{if(navigator.share)return await navigator.share({title:name,url});await navigator.clipboard.writeText(url);count.textContent='Category link copied'}catch(e){if(e.name!=='AbortError')prompt('Copy category link',url)}
+}
+const stockText=s=>s?.qty==null?'Stock unconfirmed':s.qty===0?'Out of stock':s.qty.toLocaleString('en-GB')+' in stock'
+function lookup(id){
+ const prev=stockMap.get(id)
+ if(prev&&Date.now()-prev.checked<1800000)return Promise.resolve(prev)
+ if(!pending.has(id))pending.set(id,fetch('https://juswrk-farnell.4siteonline.workers.dev/spares-stock?id='+encodeURIComponent(id),{signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(s=>{if(Number.isInteger(s.qty))stockMap.set(id,s);return s}).catch(()=>null).finally(()=>pending.delete(id)))
+ return pending.get(id)
+}
+const watch=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){
+ const el=e.target;watch.unobserve(el);lookup(el.dataset.id).then(s=>{el.textContent=stockText(s);el.className='stock '+(s?.qty>0?'yes':s?.qty===0?'no':'');if(s?.checked)el.title='Supplier check '+stamp(s.checked)})
+}})
+const stamp=t=>new Date(t).toLocaleString('en-GB',{timeZone:'Europe/London',dateStyle:'medium',timeStyle:'short'})
+function product(p){
+ const card=node('article'),bottom=node('div'),amount=node('b'),f=node('input'),st=node('span','Checking stock…'),quote=node('button','PDF quote')
+ const valid=Number.isInteger(p.pricePence)&&p.pricePence>0
+ const bulb=p.category==='Appliance bulbs';f.type='checkbox';f.checked=bulb&&single===p.id&&params.get('fit')==='1'
+ const refresh=()=>{amount.textContent=valid?cash(p.pricePence+(f.checked?1000:0)):'Ask for price'}
+ refresh();f.onchange=()=>{refresh();if(single)history.replaceState(null,'','?item='+p.id+(f.checked?'&fit=1':''))};bottom.className='bottom';st.className='stock';st.dataset.id=p.id;watch.observe(st)
+ const open=()=>openQuote(p,f.checked)
+ card.append(p.photo?pic(p):node('small','Photo pending'),shareIcon(p.title,open),node('strong',p.title),node('small',[p.brand,p.part].filter(Boolean).join(' · ')))
+ if(rows.some(x=>x.id!==p.id&&x.part===p.part&&x.brand===p.brand))card.append(node('small','Ref '+p.id.toUpperCase()))
+ bottom.append(st,amount)
+ if(bulb){const label=node('label');label.append(f,'Fit one bulb +£10');bottom.append(label)}
+ quote.className='quote';quote.onclick=open;bottom.append(quote);card.append(bottom);return card
+}
+let objectURL,serial=0
+$('#close').onclick=()=>box.close()
+box.onclose=()=>{serial++;if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null}
+async function openQuote(p,fit){
+ const seq=++serial,link=new URL('?item='+encodeURIComponent(p.id)+(fit?'&fit=1':''),location.href).href
+ const save=$('#save'),send=$('#send'),notice=$('#notice'),sum=p.pricePence+(fit?1000:0)
+ $('dialog h2').textContent=p.title;$('#details').textContent=[p.brand,p.part,fit?'Includes fitting one bulb':'Supply only',p.pricePence?cash(sum):'Ask for price'].join(' · ')
+ save.hidden=send.hidden=true;notice.textContent='Preparing quote…';box.showModal()
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);notice.textContent='Item link copied'}catch{prompt('Copy item link',link)}}
+ if(!p.pricePence){notice.textContent='Call to confirm price.';return}
+ try{
+ const [header,img,stock]=await Promise.all([loadImage('quote-header.png'),p.photo?loadImage('https://juswrk-catalogue.4siteonline.workers.dev/images/'+p.photo).catch(()=>null):null,lookup(p.id)])
+ if(seq!==serial)return
+ const blob=makePDF(p,fit,link,header,img,stock),name='Electrix-'+p.id+(fit?'-fitted':'')+'.pdf'
+ save.href=objectURL=URL.createObjectURL(blob);save.download=name;save.hidden=false
+ notice.textContent=stockText(stock)+(stock?.checked?' · '+stamp(stock.checked):'')
+ const file=new File([blob],name,{type:'application/pdf'}),data={files:[file]}
+ if(navigator.canShare?.(data)){send.hidden=false;send.onclick=async()=>{try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')notice.textContent='Download the PDF to share it.'}}}
+ }catch{notice.textContent='Could not create the PDF. Please retry or copy the item link.'}
+}
+function loadImage(url){return new Promise((resolve,reject)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>resolve(i);i.onerror=reject;i.src=url})}
+function makePDF(p,fit,link,header,img,stock){
+ const c=node('canvas');c.width=1488;c.height=2105;const g=c.getContext('2d');g.scale(2,2)
+ const ink='#073f40',teal='#00776d',light='#e6f6f3'
+ function block(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+ function label(s,x,y,size=17,color=ink,weight=600,max=645){g.fillStyle=color;g.font=weight+' '+size+'px Arial';g.fillText(s,x,y,max)}
+ function imageAt(i,x,y,w,h){const k=Math.min(w/i.width,h/i.height);g.drawImage(i,x+(w-i.width*k)/2,y+(h-i.height*k)/2,i.width*k,i.height*k)}
+ block(0,0,744,1053,'white');imageAt(header,10,5,724,94)
+ block(0,102,744,92,ink);label('ELECTRIX   /   APPLIANCE SPARES',40,131,14,'#85e7ce');label('Single item quote',40,170,32,'white',700)
+ label(stamp(Date.now()),515,138,16,'white',500,190);label('Ref  '+p.id.toUpperCase(),515,165,14,'white')
+ label(p.category.toUpperCase(),42,240,15,teal)
+ g.font='700 28px Arial';let line='',y=282
+ for(const w of p.title.split(' ')){if(g.measureText(line+w).width>655&&line){label(line,42,y,28,ink,700);line='';y+=32}line+=w+' '}
+ label(line,42,y,28,ink,700);label([p.brand,p.part].filter(Boolean).join('   /   '),42,y+31,17,teal)
+ const top=y+51;block(40,top,664,613-top,light);block(52,top+12,640,589-top,'white')
+ if(img)imageAt(img,68,top+20,608,573-top);else label('Photo pending',300,top+110,19,teal)
+ label(stockText(stock),42,647,19,teal);label(stock?.checked?'Supplier check  ·  '+stamp(stock.checked):'Confirm availability before ordering',387,647,14,ink,500,310)
+ label('Supply   ×   1',42,695,19);label(cash(p.pricePence),565,695,20,ink,700,132)
+ label(fit?'Fit one accessible appliance bulb':'Supply only · fitting excluded',42,735,17,ink,500);label(fit?'£10.00':'—',565,735,18)
+ block(40,761,664,80,teal);label('Total',61,811,28,'white');label(cash(p.pricePence+(fit?1000:0)),484,814,37,'white',700,203)
+ label('Subject to availability and a check against your appliance model.',42,879,17,ink,500)
+ label('Delivery and additional work are excluded. Stock is not reserved.',42,906,16,ink,500)
+ block(0,935,744,118,ink);label('Ellesmere Port Electrical Services',40,978,22,'white');label('07799 123 067',40,1018,25,'white');label('View this item  →',514,999,18,'#96f4d7')
+ return pdfBytes(c,link)
+}
+function pdfBytes(c,link){
+ const jpg=atob(c.toDataURL('image/jpeg',.94).split(',')[1]),draw='q 595 0 0 842 0 0 cm /Photo Do Q'
+ const action=(rect,url)=>'<< /Type /Annot /Subtype /Link /Rect ['+rect+'] /Border [0 0 0] /A << /S /URI /URI ('+url+') >> >>'
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Photo 4 0 R >> >> /Contents 5 0 R /Annots [6 0 R 7 0 R 8 0 R] >>','<< /Type /XObject /Subtype /Image /Width 1488 /Height 2105 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream','<< /Length '+draw.length+' >>\nstream\n'+draw+'\nendstream',action('390 0 595 92',link),action('0 0 380 92','tel:+447799123067'),action('0 761 595 842','https://juswrk.github.io/electrix/')]
+ let s='%PDF-1.4\n',offsets=''
+ objects.forEach((o,i)=>{offsets+=String(s.length).padStart(10,'0')+' 00000 n \n';s+=(i+1)+' 0 obj\n'+o+'\nendobj\n'})
+ const start=s.length;s+='xref\n0 9\n0000000000 65535 f \n'+offsets+'trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF'
+ return new Blob([Uint8Array.from(s,x=>x.charCodeAt(0))],{type:'application/pdf'})
+}
+
+async function init(){try{rows=await fetch('https://devalec-spares.4siteonline.workers.dev/spares').then(r=>r.json());if(!rows.length)throw Error();single=params.get("item")||"";cat=single?"":params.get("category")||"";for(let v of new Set(rows.flatMap(p=>[p.part,p.brand,p.title,p.category]).filter(Boolean)))$('#ideas').append(new Option(v,v));draw()}catch{count.textContent='Catalogue unavailable. Please reload to try again.';$('#reset').disabled=q.disabled=true}}init()
 </script></html>
