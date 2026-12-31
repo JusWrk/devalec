@@ -1,0 +1,25 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Appliance spares | DevaLec</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:24px 4%;font:16px/1.45 system-ui;color:#123f40;background:#f6fbfa}a,button,input{color:#006961;font:700 1rem system-ui}h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.045em;margin:24px 0 12px}input,button,article{background:white;border:2px solid #00867e;border-radius:15px;padding:12px}input{width:100%;font-size:18px}button{cursor:pointer}button:hover,button:focus-visible{box-shadow:0 5px 18px #005e5926;background:#e0faf5}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(195px,46%),1fr));gap:14px}main button{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}figure{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;min-height:0;flex:1;margin:0;grid-template-rows:1fr 1fr}img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:7px;background:white}figure img:only-child{grid-area:1/1/3/3}figure img:first-child:nth-last-child(2),figure img:first-child:nth-last-child(2)+img{grid-row:span 2}small{font-size:13px;color:#436864}article{overflow-wrap:anywhere}article img{height:135px}article strong{display:block;margin:8px 0}nav{display:flex;align-items:center;gap:15px;margin:18px 0} @media(max-width:550px){main button{font-size:14px;padding:6px}main{gap:9px}}</style>
+<a href="./webstore.html">← Webstore</a><h1>Appliance spares</h1>
+<input type="search" id="q" placeholder="Search by part, brand or model" aria-label="Search appliance spares" list="ideas"><datalist id="ideas"></datalist>
+<nav><button id="reset">All categories</button><span id="status" role="status">Loading parts…</span></nav>
+<main></main><p>Check your appliance model before ordering. Ask us to confirm compatibility, availability and price.</p>
+<script>
+const $=s=>document.querySelector(s),grid=$('main'),q=$('#q'),count=$('#status')
+let rows=[],cat=''
+function node(tag,str){let n=document.createElement(tag);n.textContent=str||'';return n}
+function pic(p){let i=node('img');i.alt='';i.loading='lazy';i.onerror=()=>i.replaceWith(node('small','Photo pending'));i.src='https://juswrk-catalogue.4siteonline.workers.dev/images/'+p.photo;return i}
+function draw(){
+ grid.replaceChildren()
+ let term=q.value.trim().toLowerCase(),res=rows.filter(p=>(!cat||cat===p.category)&&term.split(/\s+/).every(t=>[p.category,p.title,p.part,p.brand].join(' ').toLowerCase().includes(t)))
+ count.textContent=(cat?cat+' · ':'')+res.length+' parts'
+ if(!res.length){count.textContent='No matches. Try a shorter reference.';return}
+ if(!cat&&!term){for(let name of new Set(rows.map(p=>p.category))){
+ let group=rows.filter(p=>p.category===name),btn=node('button'),f=node('figure')
+ for(let photo of [...new Set(group.map(p=>p.photo).filter(Boolean))].slice(0,4))f.append(pic({photo}))
+ btn.append(f,node('span',name),node('small',group.length===1?'1 part':group.length+' parts'));btn.onclick=()=>{cat=name;draw();window.scrollTo(0,0);q.focus({preventScroll:true})};grid.append(btn)
+ }}else for(let p of res){let card=node('article');card.append(p.photo?pic(p):node('small','Photo pending'),node('strong',p.title),node('small',[p.brand,p.part].filter(Boolean).join(' · ')));grid.append(card)}
+}
+q.oninput=draw;$('#reset').onclick=()=>{cat=q.value='';draw()}
+async function init(){try{rows=await fetch('https://devalec-spares.4siteonline.workers.dev/spares').then(r=>r.json());if(!rows.length)throw Error();for(let v of new Set(rows.flatMap(p=>[p.part,p.brand,p.title,p.category]).filter(Boolean)))$('#ideas').append(new Option(v,v));draw()}catch{count.textContent='Catalogue unavailable. Please reload to try again.';$('#reset').disabled=q.disabled=true}}init()
+</script></html>
