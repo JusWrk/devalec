@@ -844,7 +844,7 @@ button.style.cssText='width:100%;margin:14px 0 0;padding:13px;background:#006e66
 root.append(button)
 const dialog=document.createElement('dialog')
 dialog.style.cssText='box-sizing:border-box;width:min(445px,94vw);max-height:92dvh;overflow:auto;padding:22px;border:2px solid #00796f;border-radius:18px;color:#073f40;font:16px/1.45 Arial;background:white;margin:auto'
-dialog.innerHTML=`<style>dialog::backdrop{background:#003d3dcc}dialog button,dialog a{box-sizing:border-box;text-align:center;display:block;width:100%;padding:12px 6px;margin:8px 0;color:#00675d;font:700 16px Arial;background:white;border:1px solid teal;border-radius:12px;cursor:pointer}dialog [hidden]{display:none}dialog h2{margin:10px 0;font-size:25px}dialog #dismiss{margin:0 0 5px auto;border:0;width:auto;padding:4px}dialog #sendBoard{background:#00675d;color:white}dialog input{font:inherit;color:inherit;width:100%;padding:7px;border:1px solid teal;border-radius:8px}</style><button type="button" id="dismiss">Close ×</button><strong id="kind"></strong><h2></h2><div id="summary"></div><p>Replacement of an existing domestic board. Subject to site assessment. Remedial work is quoted separately.</p><label>Preferred date (optional, not a booking)<input type="date" id="preferred"></label><p id="progress" role="status"></p><button type="button" id="sendBoard">Share PDF</button><a id="getBoard">Download PDF</a><button type="button" id="linkBoard">Copy advert link</button>`
+dialog.innerHTML=`<style>dialog{width:min(830px,96vw)!important;max-width:96vw!important;max-height:94dvh;overflow:auto;box-sizing:border-box;padding:clamp(12px,2.5vw,22px)!important}dialog .quoteBand,dialog #kind{display:block;background:#004e4b;color:white;font:700 14px/1.45 Arial;letter-spacing:1px;padding:13px 15px;border-radius:8px}dialog h2{margin-top:16px}dialog #send,dialog #save,dialog #copy,dialog #getBoard,dialog #sendBoard,dialog #linkBoard{max-width:450px;margin:10px auto}dialog::backdrop{background:#003d3dcc}dialog button,dialog a{box-sizing:border-box;text-align:center;display:block;width:100%;padding:12px 6px;margin:8px 0;color:#00675d;font:700 16px Arial;background:white;border:1px solid teal;border-radius:12px;cursor:pointer}dialog [hidden]{display:none}dialog h2{margin:10px 0;font-size:25px}dialog #dismiss{margin:0 0 5px auto;border:0;width:auto;padding:4px}dialog #sendBoard{background:#00675d;color:white}dialog input{font:inherit;color:inherit;width:100%;padding:7px;border:1px solid teal;border-radius:8px}</style><button type="button" id="dismiss">Close ×</button><quote-brand site="devalec" service></quote-brand><strong id="kind"></strong><h2></h2><div id="summary"></div><p>Replacement of an existing domestic board. Subject to site assessment. Remedial work is quoted separately.</p><label>Preferred date (optional, not a booking)<input type="date" id="preferred"></label><p id="progress" role="status"></p><button type="button" id="sendBoard">Share PDF</button><a id="getBoard">Download PDF</a><button type="button" id="linkBoard">Copy advert link</button>`
 root.append(dialog)
 const ctl=s=>dialog.querySelector(s)
 let boardUrl,version=0
@@ -889,7 +889,7 @@ function boardPDF(n,price,live,date,link,header,art,issued,reference){
 async function showBoard(){
  const n=selected,price=q('.price b').textContent,live=document.getElementById('rateSource').textContent.includes('Live board rates')
  const url=new URL('./',location.href);url.searchParams.set('board',n);url.hash='board-ad'
- const now=new Date(),issued=now.toLocaleString('en-GB',{timeZone:'Europe/London',dateStyle:'medium',timeStyle:'short'})
+ ctl('quote-brand').dataset.link=url.href;const now=new Date(),issued=now.toLocaleString('en-GB',{timeZone:'Europe/London',dateStyle:'medium',timeStyle:'short'})
  const reference='FB-'+n+'-'+now.getTime().toString(36).toUpperCase()
  boardDate.min=now.toLocaleDateString('sv-SE',{timeZone:'Europe/London'});boardDate.value=''
  ctl('#kind').textContent=live?'ELECTRIX / SINGLE BOARD QUOTE':'ELECTRIX / INDICATIVE ESTIMATE'
@@ -919,5 +919,51 @@ async function showBoard(){
 button.onclick=by('share').onclick=showBoard
 
 })()
-</script></body></html>
+</script></body><script>(()=>{
+const brands={devalec:{name:'DevaLec',phone:'07799 123 067',number:'+447799123067',logo:'https://juswrk.github.io/electrix/assets/juswrk-logo.png',facebook:'https://www.facebook.com/Electricians.EllesmerePort.Electrics/',tagline:'Electrical services, made simple.'}}
+class QuoteBrand extends HTMLElement{
+ connectedCallback(){
+ if(this.shadowRoot)return
+ const b=brands[this.getAttribute('site')]||brands.devalec
+ const r=this.attachShadow({mode:'open'}),service=this.hasAttribute('service')
+ r.innerHTML=`<style>
+ :host{display:block;container-type:inline-size;margin:0 0 14px;color:#005f5c;font:700 14px/1.25 Arial,sans-serif}
+ *{box-sizing:border-box}header{display:grid;grid-template-columns:1.12fr 1fr 1.22fr 1.05fr;align-items:center;gap:14px}
+ a,button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;display:flex;justify-content:center;align-items:center}
+ a:hover,button:hover{filter:brightness(.78)}:focus-visible{outline:3px solid #ffb214;outline-offset:2px}
+ .logo img{width:100%;height:auto;max-width:185px;display:block}
+ nav{display:flex;align-items:center;justify-content:center;gap:2px}nav>*{width:30px;height:33px}nav svg{width:23px;height:23px}nav button svg{stroke:currentColor;stroke-width:2;fill:white}
+ .number{font-size:17px;letter-spacing:.3px;white-space:nowrap}
+ .caption{text-align:center;font-size:12px;margin-bottom:4px}
+ .mode{display:grid;grid-template-columns:29px 1fr 29px;align-items:center;gap:4px}
+ .plate{border:1px solid #98aca9;background:linear-gradient(135deg,#fff,#c6d4d1);border-radius:6px;box-shadow:0 2px 3px #1234;height:34px}
+ i{width:14px;height:23px;border:1px solid #617977;background:linear-gradient(#fff,#b4c7c5);box-shadow:0 2px 2px #1235;border-radius:3px}
+ i:before{content:'';display:block;margin:3px auto;width:7px;height:3px;background:teal}.up i{transform:rotate(180deg)}
+ .landing{display:block;width:100%}.links{display:flex;justify-content:space-around;font-size:11px}.links a{padding:3px 4px;border-radius:5px}.links .on{color:white;background:#00675d}
+ aside{text-align:center;font-size:13px;color:#073f40}aside a{margin-top:6px;background:#b62724;color:white;padding:10px 4px;border-radius:8px;font-size:13px}
+ @container(max-width:690px){header{grid-template-columns:1fr 1fr;gap:13px 12px}.logo{grid-row:1;grid-column:1}.logo img{max-width:160px}.icons{grid-column:2;grid-row:1}.caption{font-size:10px}.mode{grid-template-columns:23px 1fr 23px;gap:2px}.links{font-size:10px}.links a{padding:3px 2px}.number{font-size:15px}nav>*{width:26px}nav svg{width:21px;height:21px}}
+ @container(max-width:330px){header{gap:12px 7px}nav>*{width:23px}.mode{grid-template-columns:17px 1fr 17px}.plate{height:28px}i{width:11px;height:19px}.links{font-size:9px}aside,aside a{font-size:12px}.number{font-size:14px}}
+ </style>
+ <header aria-label="${b.name} quote header"><div class="icons"><nav aria-label="Share and contacts">
+ <button aria-label="Share this item" title="Share this item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg></button>
+ <a target="_blank" rel="noopener" href="./gallery.html" aria-label="Project gallery"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#007873" stroke-width="1.9" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg></a>
+ <a target="_blank" rel="noopener" href="https://juswrk.github.io/tuuunz/" aria-label="Tuuunz"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect y="4" width="26" height="18" rx="5" fill="#f03"/><path fill="white" d="M10 8.5 18 13 10 17.5Z"/></svg></a>
+ <a target="_blank" rel="noopener" style="color:#1664df" href="${b.facebook}" aria-label="Ellesmere Port Electrical Services on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-9h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5H18V3.8c-.4-.1-1.8-.2-3-.2-3 0-5 1.8-5 5.1V10H7v3h3v9Z" fill="currentColor"/></svg></a>
+ <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${b.number.slice(1)}" aria-label="Share on WhatsApp"><svg class="whatsapp-number-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3a12.7 12.7 0 0 0-11 19.1L3.2 29l7-1.8A12.8 12.8 0 1 0 16 3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.3 9.1c-.4-.7-.8-.7-1.2-.7h-.8c-.4 0-.8.2-1 .6-.4.5-1.3 1.3-1.3 3.2 0 1.8 1.4 3.6 1.6 3.8.2.3 2.7 4.2 6.6 5.8 3.3 1.3 4 .9 4.8.8.7-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.9-.6l-2.8-1.3c-.4-.1-.7-.2-1 .3l-1.3 1.5c-.2.3-.5.3-.9.1a10.1 10.1 0 0 1-3-1.8 11 11 0 0 1-2.1-2.7c-.2-.4 0-.6.2-.8l.7-.9c.2-.2.3-.4.4-.6.2-.3.1-.5 0-.7Z" fill="currentColor"/></svg></a></nav>
+ <a class="number" href="tel:${b.number}">${b.phone}</a></div>
+ <a class="logo" href="./"><img src="${b.logo}" alt="Juswrk — Getting you connected"></a>
+ <div><div class="caption">${b.tagline}</div><div class="mode">
+ <a class="plate ${service?'':'up'}" href="./#services" aria-label="Switch to Services"><i></i></a>
+ <div><svg class="landing" viewBox="0 0 210 40" aria-hidden="true"><defs><linearGradient id="pool" x2="0" y2="1"><stop stop-color="#00cfb5" stop-opacity=".65"/><stop offset="1" stop-color="#00cfb5" stop-opacity="0"/></linearGradient></defs><path d="M9 37H83v-3h9v-3h9v-3h9v-3h9v-1h82" fill="none" stroke="#92d8c5" stroke-width="1.6" stroke-linejoin="round"/><path d="M82 27l36-12" stroke="#92d8c5" stroke-width="1.5"/><g transform="translate(48 9)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#009b8c"/><circle cy="13" r="2.8" class="lit" fill="#7aa99e"/><path d="M-3 13L-45 38H45L3 13" fill="url(#pool)" style="filter:blur(4px)"/></g><g transform="translate(159 -2)"><path d="M0 0v6" stroke="#a6d9c9"/><path d="M-7 11l4-6h6l4 6z" fill="#88b9ad"/><circle cy="13" r="2.8" class="" fill="#7aa99e"/></g></svg><div class="links"><a href="./#services" class="${service?'on':''}">Services</a><a href="./#webstore" class="${service?'':'on'}">Webstore</a></div></div>
+ <a class="plate ${service?'up':''}" href="./#webstore" aria-label="Switch to Webstore"><i></i></a></div></div>
+ <aside>Need an electrician?<a href="tel:${b.number}">Arrange a call-out</a></aside></header>`
+ const dlg=this.closest('dialog')
+ r.querySelector('nav button').onclick=()=>{const send=dlg.querySelector('#send,#sendBoard');dlg.querySelector(send&&!send.hidden?'#send,#sendBoard':'#copy,#linkBoard').click()}
+ r.querySelector('.wa').onclick=e=>{e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(dlg.querySelector('h2').textContent+' • '+dlg.querySelector('#summary,#details').textContent+' '+this.dataset.link)}
+ r.querySelectorAll('.mode a,.logo').forEach(a=>a.addEventListener('click',()=>dlg.close()))
+ }
+}
+customElements.define('quote-brand',QuoteBrand)
+})()
+</script></html>
 
